@@ -3,579 +3,485 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>XOJIAKBAR GAME</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#080807;
- --panel:#15130f;
- --panel2:#211a12;
- --gold:#b58a50;
- --gold2:#e2bd7b;
- --bronze:#72502c;
- --text:#d6c29c;
- --muted:#80735f;
- --red:#7d3328;
-}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Georgia,'Times New Roman',serif;
- overflow-x:hidden;
+ margin:0;background:#080908;color:#d7c094;
+ font-family:Georgia,serif;overflow:hidden;
 }
-button{
- color:var(--gold2);font-family:inherit;cursor:pointer;
- -webkit-tap-highlight-color:transparent;
-}
-#app{min-height:100vh}
-.screen{display:none;min-height:100vh}
+button{font-family:inherit;color:#e6c987;cursor:pointer}
+#app{height:100dvh;width:100%;position:relative;overflow:hidden;background:#080908}
+.screen{position:absolute;inset:0;display:none}
 .screen.active{display:block}
-.bg{
- background:
- radial-gradient(ellipse at 50% 80%,#3c2410 0%,transparent 45%),
- linear-gradient(180deg,#070807,#17130d 70%,#080807);
-}
-.header{
- height:65px;padding:10px 15px;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #574025;
- background:linear-gradient(180,#17140e,#090908);
- position:sticky;top:0;z-index:10;
-}
-.logo{font-size:19px;color:#d8b77b;letter-spacing:2px;font-weight:bold}
-.logo small{display:block;font-size:9px;letter-spacing:4px;color:#89704a;margin-top:2px}
-.money{
- border:1px solid #72552e;border-radius:20px;padding:7px 12px;
- background:#17120c;color:#e3bf7d;font-size:12px;
-}
-.wrap{max-width:700px;margin:auto;padding:16px}
-.title{
- text-align:center;color:#d5b578;letter-spacing:3px;
- font-size:23px;margin:20px 0 5px;
- text-shadow:0 0 12px #4a2e13;
-}
-.subtitle{text-align:center;color:#857358;font-size:11px;letter-spacing:2px;margin-bottom:20px}
+.gold{color:#d5ad64}
 .panel{
- background:linear-gradient(145deg,#211a12,#0d0c09);
- border:1px solid #72532e;
- box-shadow:inset 0 0 20px #000,0 8px 25px #0008;
- padding:14px;border-radius:5px;
+ background:linear-gradient(145deg,#1c1912,#0c0c0a);
+ border:1px solid #72552d;border-radius:12px;
+ box-shadow:0 0 20px #0008,inset 0 0 12px #a27b2710;
 }
 .btn{
- width:100%;min-height:48px;padding:12px;margin:6px 0;
- border:1px solid #89643b;
- background:linear-gradient(180,#392719,#17110b 55%,#2c1c10);
- color:#d6b477;letter-spacing:1px;font-size:13px;
- box-shadow:inset 0 1px #b18a55,0 4px 10px #0008;
- border-radius:3px;transition:.15s;
+ background:linear-gradient(180deg,#342719,#17130e);
+ border:1px solid #96703b;border-radius:8px;
+ padding:13px 16px;color:#dfc07a;font-size:14px;
+ letter-spacing:1px;font-weight:bold;
+ box-shadow:inset 0 1px #d7b77c22;
 }
-.btn:active{transform:scale(.97);background:#563719}
-.btn.secondary{background:linear-gradient(#242019,#0c0b09);border-color:#50402a}
-.btn.red{border-color:#7a3828;color:#d19a70}
-.btn.small{min-height:38px;padding:8px;font-size:11px}
-.hero{
- min-height:320px;display:flex;align-items:center;justify-content:center;
- text-align:center;position:relative;overflow:hidden;
+.btn:active{transform:scale(.97);background:#594324}
+.smallbtn{padding:9px 12px;font-size:12px}
+.topbar{
+ position:absolute;top:0;left:0;right:0;z-index:10;
+ padding:12px;display:flex;justify-content:space-between;align-items:center;
+ background:linear-gradient(#000d,transparent);
+}
+.brand{font-size:17px;letter-spacing:2px;font-weight:bold}
+.iconbtn{background:#17150f;border:1px solid #786039;border-radius:8px;padding:9px}
+#home{
  background:
- radial-gradient(ellipse at 50% 85%,#583416 0%,transparent 40%),
- linear-gradient(#090909 0%,#16110c 70%,#080807);
- border-bottom:1px solid #71522c;
+ radial-gradient(ellipse at 70% 40%,#5b452125,transparent 50%),
+ linear-gradient(180deg,#060807,#111713 45%,#080908);
 }
-.hero:before{
- content:"";position:absolute;inset:0;
+.homeart{
+ position:absolute;inset:0;
  background:
- radial-gradient(circle at 15% 25%,#9a744433 1px,transparent 2px),
- radial-gradient(circle at 75% 35%,#9a744433 1px,transparent 2px);
- background-size:75px 80px;
+ radial-gradient(ellipse at 75% 50%,#b88b3820,transparent 35%),
+ linear-gradient(0deg,#080908 4%,transparent 40%),
+ repeating-linear-gradient(110deg,transparent 0 20px,#ffffff03 21px 22px);
 }
-.hero-content{position:relative;padding:20px}
-.hero-mark{font-size:48px;color:#b28b52;filter:drop-shadow(0 0 10px #664019)}
-.hero h1{
- font-size:32px;letter-spacing:5px;margin:5px 0;color:#d5b374;
- text-shadow:0 3px #40260e,0 0 18px #6b461d;
+.castle{
+ position:absolute;bottom:20%;left:50%;transform:translateX(-50%);
+ width:90%;height:55%;opacity:.75;
+ background:
+ linear-gradient(90deg,transparent 5%,#171a18 5% 15%,transparent 15% 22%,#111613 22% 29%,transparent 29% 37%,#171a18 37% 62%,transparent 62% 69%,#111613 69% 78%,transparent 78% 85%,#171a18 85% 95%,transparent 95%);
+ clip-path:polygon(0 100%,0 55%,7% 55%,7% 30%,12% 10%,17% 30%,17% 65%,27% 65%,27% 42%,32% 20%,37% 42%,37% 65%,43% 65%,43% 0,50% 25%,57% 0,57% 65%,63% 65%,63% 45%,69% 25%,75% 45%,75% 65%,83% 65%,83% 30%,89% 8%,95% 30%,95% 65%,100% 65%,100% 100%);
 }
-.hero p{font-size:11px;letter-spacing:3px;color:#958060}
-.hero-art{
- font-size:80px;margin:12px 0;
- filter:drop-shadow(0 0 18px #70451d);
+.homecontent{
+ position:absolute;bottom:9%;left:0;right:0;text-align:center;padding:20px;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{
- min-height:105px;border:1px solid #5e472b;
- background:linear-gradient(145deg,#211a12,#0c0b09);
- padding:13px;border-radius:4px;
- display:flex;flex-direction:column;justify-content:center;
- text-align:center;gap:6px;
+.title{
+ font-size:clamp(32px,10vw,52px);letter-spacing:5px;
+ color:#e0bd79;text-shadow:0 0 20px #a87a24;
 }
-.tile .icon{font-size:27px;filter:sepia(.5)}
-.tile b{font-size:13px;color:#c6a36c}
-.tile small{font-size:10px;color:#88765b}
-.section-title{
- font-size:13px;color:#c6a36c;letter-spacing:2px;
- border-bottom:1px solid #564026;padding-bottom:9px;margin:18px 0 12px
+.subtitle{font-size:12px;letter-spacing:4px;color:#8e7953;margin:8px 0 25px}
+.menu{display:grid;gap:12px;max-width:320px;margin:auto}
+#select{background:radial-gradient(ellipse at center,#282319,#080908 70%)}
+.heading{text-align:center;margin:60px 15px 15px;font-size:24px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.card{padding:12px;text-align:center;position:relative}
+.avatar{
+ height:210px;border-radius:8px;margin-bottom:10px;position:relative;
+ background:linear-gradient(180deg,#454334,#181913 55%,#090a08);
+ display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.footer-note{text-align:center;font-size:10px;color:#63553f;padding:20px}
-.row{display:flex;align-items:center;gap:10px}
-.row>*{flex:1}
-.back{width:auto;padding:8px 14px}
-.avatar-card{
- border:1px solid #75542e;background:linear-gradient(#241b12,#0c0b09);
- padding:15px;text-align:center;border-radius:5px;
+.avatar:before{content:"";position:absolute;width:85px;height:145px;background:linear-gradient(90deg,#24231c,#786b4e,#24231c);clip-path:polygon(25% 0,75% 0,100% 25%,85% 100%,15% 100%,0 25%)}
+.avatar:after{content:"";position:absolute;top:30px;width:40px;height:45px;border-radius:45% 45% 35% 35%;background:linear-gradient(#b3a17a,#615641);box-shadow:0 0 0 14px #25251f}
+.avatar.warrior:before{background:linear-gradient(90deg,#252b30,#6d7474,#20272b)}
+.avatar.knight:before{background:linear-gradient(90deg,#493421,#b58c54,#493421)}
+.avatar .weapon{position:absolute;z-index:2;font-size:36px;bottom:20px;right:12px;filter:drop-shadow(0 0 4px #d9b36b)}
+.card h3{margin:8px 0;color:#d9b874}
+.card p{font-size:12px;color:#9a8b6e}
+.card.selected{border-color:#d8b56b;box-shadow:0 0 16px #c08b3150}
+#map{background:radial-gradient(ellipse,#27231b,#090a09 75%)}
+.maplist{padding:14px;display:grid;gap:12px}
+.region{
+ padding:16px;text-align:left;display:flex;justify-content:space-between;
+ align-items:center;background:linear-gradient(100deg,#29251b,#11120f);
+ border:1px solid #5e4928;border-radius:9px;
 }
-.avatar-art{font-size:72px;margin:12px}
-.locked{opacity:.65}
-#gameScreen{background:#070806}
-#gameCanvas{
- width:100%;height:calc(100vh - 160px);display:block;
- background:#0b0d0a;touch-action:none;
+.region.locked{opacity:.5}
+.region small{color:#95825b}
+#game{background:#080b09}
+#scene{
+ position:absolute;inset:0;width:100%;height:100%;
 }
-.game-top{
- display:flex;justify-content:space-between;padding:8px 12px;
- background:#100e0a;border-bottom:1px solid #604522;
- font-size:11px;color:#c4a56f;
+.hud{position:absolute;z-index:5;top:12px;left:12px;right:12px;pointer-events:none}
+.hudtop{display:flex;justify-content:space-between;gap:8px}
+.statbox{background:#090b09c9;border:1px solid #64502c;padding:8px;border-radius:7px;min-width:130px}
+.bar{height:8px;background:#333;margin-top:5px;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;width:100%;background:#8c2925}
+.energy span{background:#3f79a6}
+.hudbuttons{display:flex;gap:7px;pointer-events:auto}
+.hudbuttons button{font-size:11px;padding:8px}
+#gamebottom{
+ position:absolute;bottom:18px;left:12px;right:12px;
+ display:flex;justify-content:space-between;align-items:end;z-index:5
 }
-.game-bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:linear-gradient(#100e0a,#080807);
- border-top:1px solid #71532d;
- padding:8px 12px calc(12px + env(safe-area-inset-bottom));
- display:flex;justify-content:space-between;align-items:center;
- z-index:5;
+#joystick{
+ width:112px;height:112px;border-radius:50%;
+ background:#17171199;border:2px solid #796039;
+ position:relative;touch-action:none;
 }
-.control{
- width:56px;height:56px;border-radius:50%;
- border:1px solid #856238;background:radial-gradient(#48331b,#17110b);
- color:#d5b477;font-size:18px;
- box-shadow:inset 0 0 10px #000,0 0 8px #3d260f;
+#stick{
+ width:45px;height:45px;position:absolute;top:32px;left:32px;
+ background:linear-gradient(#8e7446,#382a19);border:1px solid #c3a166;border-radius:50%;
 }
-.control:active{background:#62421e}
-.action{width:46px;height:46px}
-.overlay{
- display:none;position:fixed;inset:0;background:#000b;
- z-index:30;align-items:center;justify-content:center;padding:15px;
+.actions{display:grid;grid-template-columns:repeat(2,60px);gap:8px}
+.action{
+ width:60px;height:60px;border-radius:50%;
+ background:radial-gradient(#544127,#1a160f);
+ border:2px solid #907144;font-size:22px;
 }
-.overlay.show{display:flex}
-.modal{width:100%;max-width:420px;max-height:85vh;overflow:auto}
-input[type=range]{width:100%;accent-color:#b28a50}
-.item{
- display:flex;align-items:center;gap:12px;padding:10px;
- border-bottom:1px solid #44321c;
+#inventory,#shop,#settings{
+ background:radial-gradient(ellipse at center,#272116,#090909 75%);
+ overflow:auto;padding:18px;
 }
-.item-icon{font-size:35px}
-.item-info{flex:1}
-.item-info b{font-size:13px}
-.item-info small{display:block;color:#8b7759;font-size:11px;margin-top:4px}
-.notice{
- position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
- background:#211a12;border:1px solid #a37b46;color:#d9b77b;
- padding:10px 18px;border-radius:4px;z-index:50;
- display:none;font-size:12px;white-space:nowrap;
-}
-@media(min-width:600px){
- .hero{min-height:420px}
- .hero h1{font-size:48px}
- .hero-art{font-size:110px}
- .wrap{padding:25px}
+.modaltitle{text-align:center;font-size:25px;margin:50px 0 20px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{padding:15px 6px;text-align:center;min-height:85px}
+.item .emoji{font-size:26px}
+.item small{display:block;font-size:11px;margin-top:7px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid #332b1c}
+.back{margin-top:15px;width:100%}
+.notice{position:absolute;bottom:140px;left:50%;transform:translateX(-50%);background:#17150f;border:1px solid #a17c42;border-radius:8px;padding:10px 16px;z-index:30;display:none;white-space:nowrap}
+@media(max-height:650px){
+ .avatar{height:155px}
+ .homecontent{bottom:4%}
+ .title{font-size:32px}
+ .heading{margin-top:45px}
 }
 </style>
 </head>
-
 <body>
 <div id="app">
 
-<!-- HOME -->
-<section id="home" class="screen active bg">
- <header class="header">
-  <div class="logo">XOJIAKBAR<small>GAME</small></div>
-  <div class="money">🪙 <span id="money">1000</span> so‘m</div>
- </header>
-
- <div class="hero">
-  <div class="hero-content">
-   <div class="hero-mark">♛</div>
-   <h1>XOJIAKBAR</h1>
-   <div style="color:#a58a5b;letter-spacing:6px">DARK FANTASY</div>
-   <div class="hero-art">⚔️</div>
-   <p>QADIMIY DUNYO • YANGI SARGUZASHT</p>
-   <button class="btn" onclick="startGame()">▶ O‘YINNI BOSHLASH</button>
-   <button class="btn secondary" onclick="show('avatars')">AVATAR TANLASH</button>
-  </div>
+<!-- BOSH MENYU -->
+<section id="home" class="screen active">
+ <div class="homeart"></div><div class="castle"></div>
+ <div class="topbar">
+  <div class="brand">⚔ XOJIAKBAR <span class="gold">GAME</span></div>
+  <button class="iconbtn" onclick="openScreen('settings')">⚙</button>
  </div>
-
- <div class="wrap">
-  <div class="section-title">SARGUZASHT</div>
-  <div class="grid">
-   <div class="tile" onclick="show('world')"><div class="icon">🌍</div><b>DUNYO</b><small>Hududlar</small></div>
-   <div class="tile" onclick="show('inventory')"><div class="icon">🎒</div><b>INVENTAR</b><small>Jihozlaringiz</small></div>
-   <div class="tile" onclick="show('store')"><div class="icon">⚒️</div><b>DO‘KON</b><small>Buyumlar</small></div>
-   <div class="tile" onclick="show('quests')"><div class="icon">📜</div><b>VAZIFALAR</b><small>Missiyalar</small></div>
+ <div class="homecontent">
+  <div class="title">DARK REALM</div>
+  <div class="subtitle">A WORLD LOST IN SHADOW</div>
+  <div class="menu">
+   <button class="btn" onclick="startGame()">▶ START GAME</button>
+   <button class="btn" onclick="continueGame()">CONTINUE</button>
+   <button class="btn" onclick="openScreen('settings')">⚙ SETTINGS</button>
   </div>
-  <button class="btn secondary" onclick="show('settings')">⚙ SOZLAMALAR</button>
-  <div class="footer-note">XOJIAKBAR GAME • DEMO VERSION</div>
+  <div style="margin-top:22px;color:#695b43;font-size:11px;letter-spacing:3px">XOJIAKBAR STUDIOS</div>
  </div>
 </section>
 
-<!-- AVATARS -->
-<section id="avatars" class="screen bg">
- <header class="header"><button class="btn small back" onclick="show('home')">← ORQAGA</button><div class="logo">AVATAR</div></header>
- <div class="wrap">
-  <div class="title">CHARACTER SELECT</div>
-  <div class="subtitle">Qahramoningizni tanlang</div>
-  <div class="grid">
-   <div class="avatar-card" onclick="selectAvatar(0)">
-    <div class="avatar-art">🛡️</div><b>WARRIOR</b><small>Tekin avatar</small>
-    <button class="btn small">TANLASH</button>
-   </div>
-   <div class="avatar-card" onclick="selectAvatar(1)">
-    <div class="avatar-art">⚔️</div><b>KNIGHT</b><small>Tekin avatar</small>
-    <button class="btn small">TANLASH</button>
-   </div>
-   <div class="avatar-card locked">
-    <div class="avatar-art">🧙</div><b>MAGE</b><small>50 so‘m</small>
-    <button class="btn small" onclick="buyAvatar(2)">OCHISH</button>
-   </div>
-   <div class="avatar-card locked">
-    <div class="avatar-art">🏹</div><b>RANGER</b><small>50 so‘m</small>
-    <button class="btn small" onclick="buyAvatar(3)">OCHISH</button>
-   </div>
+<!-- AVATAR TANLASH -->
+<section id="select" class="screen">
+ <div class="topbar"><button class="iconbtn" onclick="openScreen('home')">←</button><div class="brand">CHARACTER</div><span></span></div>
+ <h2 class="heading">AVATAR TANLASH</h2>
+ <p style="text-align:center;color:#8c7953;font-size:13px">Boshlang‘ich avatarlar — bepul</p>
+ <div class="cards">
+  <div class="card panel selected" id="card0" onclick="chooseAvatar(0)">
+   <div class="avatar warrior"><span class="weapon">⚔</span></div>
+   <h3>WARRIOR</h3><p>Jangchi · LV 01</p><b>FREE</b>
+  </div>
+  <div class="card panel" id="card1" onclick="chooseAvatar(1)">
+   <div class="avatar knight"><span class="weapon">🛡</span></div>
+   <h3>KNIGHT</h3><p>Ritsar · LV 01</p><b>FREE</b>
   </div>
  </div>
+ <div style="padding:14px"><button class="btn" style="width:100%" onclick="confirmAvatar()">AVATAR TANLASH →</button></div>
 </section>
 
-<!-- WORLD -->
-<section id="world" class="screen bg">
- <header class="header"><button class="btn small back" onclick="show('home')">←</button><div class="logo">WORLD MAP</div></header>
- <div class="wrap">
-  <div class="title">QADIMIY DUNYO</div>
-  <div class="subtitle">HUDUDLARNI TANLANG</div>
-  <div class="panel">
-   <button class="btn" onclick="startGame()">🌲 FORGOTTEN FOREST — OCHIQ</button>
-   <button class="btn secondary" onclick="toast('Bu hudud hali ochilmagan')">🏚 ANCIENT RUINS — YOPIQ</button>
-   <button class="btn secondary" onclick="toast('Bu hudud hali ochilmagan')">⛰ DARK MOUNTAINS — YOPIQ</button>
-   <button class="btn secondary" onclick="toast('Bu hudud hali ochilmagan')">🏰 KING’S CASTLE — YOPIQ</button>
+<!-- MAP -->
+<section id="map" class="screen">
+ <div class="topbar"><button class="iconbtn" onclick="openScreen('home')">←</button><div class="brand">WORLD MAP</div><span class="gold">🪙 <span id="mapcoins">100</span></span></div>
+ <h2 class="heading">DUNYO XARITASI</h2>
+ <div class="maplist">
+  <button class="region" onclick="enterWorld('Forgotten Forest')"><span>🌲 <b>Forgotten Forest</b><br><small>Starting Region</small></span><span>▶</span></button>
+  <button class="region locked" onclick="lockedRegion('Ancient Ruins')"><span>🏚 <b>Ancient Ruins</b><br><small>Level 5 required</small></span><span>🔒</span></button>
+  <button class="region locked" onclick="lockedRegion('Dark Mountains')"><span>⛰ <b>Dark Mountains</b><br><small>Level 10 required</small></span><span>🔒</span></button>
+  <button class="region locked" onclick="lockedRegion('King’s Castle')"><span>🏰 <b>King's Castle</b><br><small>Special region</small></span><span>🔒</span></button>
+  <button class="region locked" onclick="lockedRegion('Shadow Dungeon')"><span>🕯 <b>Shadow Dungeon</b><br><small>Challenge region</small></span><span>🔒</span></button>
+ </div>
+ <div style="padding:14px"><button class="btn back" onclick="openScreen('select')">AVATAR</button></div>
+</section>
+
+<!-- GAMEPLAY -->
+<section id="game" class="screen">
+ <canvas id="scene"></canvas>
+ <div class="hud">
+  <div class="hudtop">
+   <div class="statbox">
+    <div id="playername">WARRIOR · LV 01</div>
+    <div class="bar"><span id="hpbar"></span></div><small>HP <span id="hptext">100</span>/100</small>
+    <div class="bar energy"><span id="energybar"></span></div><small>ENERGY <span id="energytext">100</span>/100</small>
+   </div>
+   <div class="hudbuttons">
+    <button class="iconbtn" onclick="openScreen('inventory')">🎒</button>
+    <button class="iconbtn" onclick="openScreen('shop')">🛒</button>
+    <button class="iconbtn" onclick="openScreen('map')">🌍</button>
+    <button class="iconbtn" onclick="openScreen('settings')">⚙</button>
+   </div>
   </div>
  </div>
+ <div id="gamebottom">
+  <div id="joystick"><div id="stick"></div></div>
+  <div class="actions">
+   <button class="action" onclick="jump()">⬆</button>
+   <button class="action" onclick="actionAttack()">⚔</button>
+   <button class="action" onclick="actionRoll()">➤</button>
+   <button class="action" onclick="actionSkill()">✦</button>
+  </div>
+ </div>
+ <div id="notice" class="notice"></div>
 </section>
 
 <!-- INVENTORY -->
-<section id="inventory" class="screen bg">
- <header class="header"><button class="btn small back" onclick="show('home')">←</button><div class="logo">INVENTORY</div></header>
- <div class="wrap">
-  <div class="title">JIHOZLAR</div>
-  <div class="panel">
-   <div class="item"><div class="item-icon">🗡</div><div class="item-info"><b>Eski qilich</b><small>Oddiy qurol • LV.1</small></div></div>
-   <div class="item"><div class="item-icon">🛡</div><div class="item-info"><b>Bronza qalqon</b><small>Himoya • LV.1</small></div></div>
-   <div class="item"><div class="item-icon">🧥</div><div class="item-info"><b>Sayohatchi kiyimi</b><small>Oddiy zirh</small></div></div>
-   <div class="item"><div class="item-icon">🧪</div><div class="item-info"><b>Shifo iksiri</b><small>Demo buyum</small></div></div>
-  </div>
+<section id="inventory" class="screen">
+ <div class="topbar"><button class="iconbtn" onclick="backGame()">←</button><div class="brand">INVENTORY</div><span></span></div>
+ <h2 class="modaltitle">🎒 INVENTORY</h2>
+ <div class="panel" style="padding:15px;margin-bottom:15px">
+  <div class="row"><span>Player</span><b id="invname">Warrior</b></div>
+  <div class="row"><span>Level</span><b id="invlevel">01</b></div>
+  <div class="row"><span>Coins</span><b>🪙 <span id="invcoins">100</span></b></div>
  </div>
+ <h3>ITEMS</h3>
+ <div class="items" id="items"></div>
+ <button class="btn back" onclick="backGame()">← O‘YINGA QAYTISH</button>
 </section>
 
-<!-- STORE -->
-<section id="store" class="screen bg">
- <header class="header"><button class="btn small back" onclick="show('home')">←</button><div class="logo">STORE</div><div class="money">🪙 <span id="storeMoney">1000</span></div></header>
- <div class="wrap">
-  <div class="title">QADIMIY DO‘KON</div>
-  <div class="subtitle">DEMO VALYUTA • REAL TO‘LOV YO‘Q</div>
-  <div class="panel">
-   <div class="item"><div class="item-icon">🧙</div><div class="item-info"><b>Mage Avatar</b><small>Avatar • 50 demo so‘m</small></div><button class="btn small" onclick="buy(50,'Mage Avatar')">OLISH</button></div>
-   <div class="item"><div class="item-icon">🏹</div><div class="item-info"><b>Ranger Avatar</b><small>Avatar • 50 demo so‘m</small></div><button class="btn small" onclick="buy(50,'Ranger Avatar')">OLISH</button></div>
-   <div class="item"><div class="item-icon">⚔️</div><div class="item-info"><b>Yangi qurol</b><small>Qurol • 60 demo so‘m</small></div><button class="btn small" onclick="buy(60,'Yangi qurol')">OLISH</button></div>
-   <div class="item"><div class="item-icon">🔨</div><div class="item-info"><b>Kuchaytirish</b><small>Jihoz • 70 demo so‘m</small></div><button class="btn small" onclick="buy(70,'Kuchaytirish')">OLISH</button></div>
-  </div>
-  <p style="font-size:10px;color:#7e6b51;text-align:center">Bu valyuta faqat prototip uchun. Haqiqiy pul ishlatilmaydi.</p>
+<!-- SHOP -->
+<section id="shop" class="screen">
+ <div class="topbar"><button class="iconbtn" onclick="backGame()">←</button><div class="brand">STORE</div><span>🪙 <span id="shopcoins">100</span></span></div>
+ <h2 class="modaltitle">🛒 O‘YIN DO‘KONI</h2>
+ <div class="panel">
+  <div class="row"><span>🧪 Health Potion</span><button class="btn smallbtn" onclick="buy('potion',30)">30 🪙</button></div>
+  <div class="row"><span>⚔ Bronze Sword</span><button class="btn smallbtn" onclick="buy('sword',60)">60 🪙</button></div>
+  <div class="row"><span>🛡 Bronze Shield</span><button class="btn smallbtn" onclick="buy('shield',50)">50 🪙</button></div>
+  <div class="row"><span>✨ Energy Potion</span><button class="btn smallbtn" onclick="buy('energy',25)">25 🪙</button></div>
  </div>
-</section>
-
-<!-- QUESTS -->
-<section id="quests" class="screen bg">
- <header class="header"><button class="btn small back" onclick="show('home')">←</button><div class="logo">QUESTS</div></header>
- <div class="wrap">
-  <div class="title">VAZIFALAR</div>
-  <div class="panel">
-   <div class="item"><div class="item-icon">🌲</div><div class="item-info"><b>O‘rmonni o‘rgan</b><small>Forgotten Forest hududiga kir</small></div><button class="btn small" onclick="startGame()">BORISH</button></div>
-   <div class="item"><div class="item-icon">🧭</div><div class="item-info"><b>Yo‘lni top</b><small>Hududni aylanib chiq</small></div></div>
-   <div class="item"><div class="item-icon">📜</div><div class="item-info"><b>Sirli xarita</b><small>Keyingi yangilanishda</small></div></div>
-  </div>
- </div>
+ <button class="btn back" onclick="backGame()">← O‘YINGA QAYTISH</button>
 </section>
 
 <!-- SETTINGS -->
-<section id="settings" class="screen bg">
- <header class="header"><button class="btn small back" onclick="show('home')">←</button><div class="logo">SETTINGS</div></header>
- <div class="wrap">
-  <div class="title">SOZLAMALAR</div>
-  <div class="panel">
-   <label>Musiqa ovozi <span id="musicVal">35%</span></label>
-   <input type="range" min="0" max="100" value="35" oninput="setMusic(this.value)">
-   <br><br>
-   <label>Ovoz effektlari <span id="sfxVal">70%</span></label>
-   <input type="range" min="0" max="100" value="70" oninput="sfxVolume=this.value/100;document.getElementById('sfxVal').textContent=this.value+'%'">
-   <button class="btn" onclick="toggleMusic()" id="musicBtn">♫ MUSIQANI O‘CHIRISH</button>
-   <button class="btn secondary" onclick="toggleFullscreen()">⛶ TO‘LIQ EKRAN</button>
-   <button class="btn secondary" onclick="toast('O‘yin tili: O‘zbek 🇺🇿')">🌐 TIL: O‘ZBEK</button>
-   <button class="btn secondary" onclick="toast('XOJIAKBAR GAME • Demo versiya')">ℹ O‘YIN HAQIDA</button>
-  </div>
+<section id="settings" class="screen">
+ <div class="topbar"><button class="iconbtn" onclick="backGame()">←</button><div class="brand">SETTINGS</div><span></span></div>
+ <h2 class="modaltitle">⚙ SOZLAMALAR</h2>
+ <div class="panel">
+  <div class="row"><span>🎵 Musiqa</span><button class="btn smallbtn" id="musicbtn" onclick="toggleMusic()">ON</button></div>
+  <div class="row"><span>🔊 Ovoz effektlari</span><button class="btn smallbtn" id="soundbtn" onclick="toggleSound()">ON</button></div>
+  <div class="row"><span>🌐 Til</span><b>O‘zbek 🇺🇿</b></div>
+  <div class="row"><span>🎮 Boshqaruv</span><b>Joystick</b></div>
+  <div class="row"><span>🖥 Grafik</span><b>Mobile</b></div>
  </div>
+ <button class="btn back" onclick="backGame()">← ORQAGA</button>
 </section>
-
-<!-- GAME -->
-<section id="gameScreen" class="screen">
- <div class="game-top">
-  <div>LV. <span id="lv">1</span> • <span id="avatarName">WARRIOR</span></div>
-  <div>HP <span id="hp">100</span> / 100</div>
-  <button class="btn small" style="width:auto;margin:0" onclick="pauseGame()">Ⅱ</button>
- </div>
- <canvas id="gameCanvas"></canvas>
- <div class="game-bottom">
-  <button class="control" id="leftStick">◉</button>
-  <button class="control action" onclick="action()">⚔</button>
-  <button class="control action" onclick="jump()">↑</button>
-  <button class="control action" onclick="defend()">🛡</button>
-  <button class="control action" onclick="pauseGame()">Ⅱ</button>
- </div>
-</section>
-
 </div>
-
-<!-- MODAL -->
-<div class="overlay" id="overlay">
- <div class="panel modal" id="modal"></div>
-</div>
-<div class="notice" id="notice"></div>
 
 <script>
-let balance=1000;
-let selectedAvatar="WARRIOR";
-let owned=[0,1];
-let musicOn=true;
-let musicVolume=.35;
-let sfxVolume=.7;
+/* XOJIAKBAR GAME - Prototype */
+let screenNow="home";
+let selected=0,avatar="Warrior";
+let coins=100,level=1,xp=0,hp=100,energy=100;
+let inventory={potion:0,sword:0,shield:0,energy:0};
+let musicOn=false,soundOn=true;
+let pos={x:0,y:0},moving={x:0,y:0};
+let playerX=0,playerY=0;
+let world="Forgotten Forest";
 let audioCtx=null;
-let musicOsc=null;
-let gameRunning=false;
-let hp=100;
-let xp=0;
-let player={x:0,y:0};
-let keys={};
-let joystick={x:0,y:0};
-let toastTimer;
 
-// Screen navigation
-function show(id){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- closeModal();
- if(id!=="gameScreen")gameRunning=false;
- if(id==="gameScreen")gameRunning=true;
- updateMoney();
+function openScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ screenNow=id;
+ if(id==="inventory")renderInventory();
+ if(id==="shop")refreshCoins();
+ if(id==="settings")refreshSettings();
+ if(id==="game")startCanvas();
 }
-function updateMoney(){
- document.getElementById("money").textContent=balance;
- document.getElementById("storeMoney").textContent=balance;
+function backGame(){openScreen("game")}
+function startGame(){openScreen("select")}
+function continueGame(){
+ if(localStorage.getItem("xgame_save")){loadSave();openScreen("map")}
+ else startGame();
 }
-function toast(text){
- const n=document.getElementById('notice');
- n.textContent=text;n.style.display='block';
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>n.style.display='none',2200);
+function chooseAvatar(n){
+ selected=n;
+ document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));
+ document.getElementById("card"+n).classList.add("selected");
 }
-
-// Avatar
-function selectAvatar(id){
- if(!owned.includes(id)){toast("Avval avatarni oching");return}
- selectedAvatar=id===0?"WARRIOR":"KNIGHT";
- toast(selectedAvatar+" tanlandi");
+function confirmAvatar(){
+ avatar=selected===0?"Warrior":"Knight";
+ save();openScreen("map");
 }
-function buyAvatar(id){
- if(balance<50){toast("Demo so‘m yetarli emas");return}
- balance-=50;owned.push(id);updateMoney();
- toast("Avatar demo tarzda ochildi!");
+function enterWorld(name){world=name;playerX=0;playerY=0;hp=100;energy=100;openScreen("game");notify(name+" ga xush kelibsiz!")}
+function lockedRegion(name){notify(name+" hali ochilmagan!")}
+function notify(text){
+ let n=document.getElementById("notice");
+ n.textContent=text;n.style.display="block";
+ clearTimeout(window.ntimer);window.ntimer=setTimeout(()=>n.style.display="none",2000);
 }
-
-// Demo store only
-function buy(price,name){
- if(balance<price){toast("Demo balans yetarli emas");return}
- balance-=price;updateMoney();
- toast(name+" demo tarzda olindi!");
-}
-function startGame(){
- initAudio();
- show("gameScreen");
- if(!player.x){player.x=canvas.width/2;player.y=canvas.height/2}
- gameRunning=true;
-}
-function pauseGame(){
- gameRunning=false;
- openModal(`
- <h2 style="color:#d5b477;text-align:center">O‘YIN PAUZADA</h2>
- <button class="btn" onclick="closeModal();gameRunning=true">▶ DAVOM ETISH</button>
- <button class="btn secondary" onclick="show('settings')">⚙ SOZLAMALAR</button>
- <button class="btn secondary" onclick="show('home')">⌂ BOSH MENYU</button>
- `);
-}
-function closeModal(){document.getElementById('overlay').classList.remove('show')}
-function openModal(html){
- document.getElementById('modal').innerHTML=html;
- document.getElementById('overlay').classList.add('show');
-}
-function action(){playTone(180,.09);toast("Harakat")}
-function jump(){playTone(450,.08);toast("Sakrash")}
-function defend(){playTone(130,.1);toast("Himoya")}
-function setMusic(v){
- musicVolume=v/100;
- document.getElementById('musicVal').textContent=v+'%';
- if(musicOn)startMusic();
-}
-function toggleMusic(){
- musicOn=!musicOn;
- if(musicOn)startMusic();else stopMusic();
- document.getElementById('musicBtn').textContent=musicOn?"♫ MUSIQANI O‘CHIRISH":"♫ MUSIQANI YOQISH";
-}
-function initAudio(){
- if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
- if(audioCtx.state==='suspended')audioCtx.resume();
- if(musicOn)startMusic();
-}
-function startMusic(){
- if(!audioCtx)return;
- stopMusic();
- if(!musicOn)return;
- // Original synthesized ambient drone
- const osc1=audioCtx.createOscillator();
- const osc2=audioCtx.createOscillator();
- const gain=audioCtx.createGain();
- const filter=audioCtx.createBiquadFilter();
- osc1.type="sine";osc1.frequency.value=55;
- osc2.type="triangle";osc2.frequency.value=82.4;
- filter.type="lowpass";filter.frequency.value=240;
- gain.gain.value=musicVolume*.045;
- osc1.connect(filter);osc2.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);
- osc1.start();osc2.start();
- musicOsc={osc1,osc2,gain};
-}
-function stopMusic(){
- if(musicOsc){
-  try{musicOsc.osc1.stop();musicOsc.osc2.stop()}catch(e){}
-  musicOsc=null;
- }
-}
-function playTone(freq,duration){
- if(!audioCtx)return;
- const o=audioCtx.createOscillator(),g=audioCtx.createGain();
- o.frequency.value=freq;o.type='triangle';
- g.gain.value=sfxVolume*.07;
- o.connect(g);g.connect(audioCtx.destination);
- o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
- o.stop(audioCtx.currentTime+duration);
-}
-function toggleFullscreen(){
- if(!document.fullscreenElement){
-  document.documentElement.requestFullscreen?.().catch(()=>{});
- }else document.exitFullscreen?.();
-}
-
-// Canvas scene
-const canvas=document.getElementById("gameCanvas");
-const ctx=canvas.getContext("2d");
-function resize(){
- const r=canvas.getBoundingClientRect();
- canvas.width=r.width*devicePixelRatio;
- canvas.height=r.height*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- if(!player.x){player.x=r.width/2;player.y=r.height/2}
-}
-window.addEventListener('resize',resize);
-resize();
-
-let trees=[];
-function makeTrees(){
- trees=[];
- for(let i=0;i<55;i++){
-  trees.push({x:Math.random()*canvas.width/devicePixelRatio,
-             y:Math.random()*canvas.height/devicePixelRatio,
-             size:15+Math.random()*20});
- }
-}
-makeTrees();
-function draw(){
- const w=canvas.width/devicePixelRatio,h=canvas.height/devicePixelRatio;
- if(!w||!h){requestAnimationFrame(draw);return}
- // Forest ground
- ctx.fillStyle="#10150f";ctx.fillRect(0,0,w,h);
- // ground texture
- for(let i=0;i<130;i++){
-  const x=(i*83)%w,y=(i*137)%h;
-  ctx.fillStyle=i%2?"#192016":"#171b12";
-  ctx.fillRect(x,y,2,2);
- }
- // Path
- ctx.beginPath();ctx.moveTo(w*.05,h*.8);ctx.bezierCurveTo(w*.3,h*.7,w*.55,h*.9,w*.95,h*.2);
- ctx.strokeStyle="#4a3822";ctx.lineWidth=70;ctx.stroke();
- ctx.strokeStyle="#342719";ctx.lineWidth=55;ctx.stroke();
- // trees
- trees.forEach(t=>{
-  ctx.fillStyle="#070906";ctx.beginPath();ctx.arc(t.x,t.y,t.size,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#26301e";ctx.beginPath();ctx.arc(t.x-4,t.y-5,t.size*.7,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="#51402a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(t.x,t.y,t.size,0,Math.PI*2);ctx.stroke();
+function refreshCoins(){
+ ["mapcoins","shopcoins","invcoins"].forEach(id=>{
+ let el=document.getElementById(id);if(el)el.textContent=coins;
  });
- // lantern
- const glow=ctx.createRadialGradient(w*.5,h*.5,2,w*.5,h*.5,100);
- glow.addColorStop(0,"#6e461b55");glow.addColorStop(1,"transparent");
+}
+function refreshSettings(){
+ document.getElementById("musicbtn").textContent=musicOn?"ON":"OFF";
+ document.getElementById("soundbtn").textContent=soundOn?"ON":"OFF";
+}
+function toggleMusic(){musicOn=!musicOn;refreshSettings();if(musicOn)playTone(110,.5);save()}
+function toggleSound(){soundOn=!soundOn;refreshSettings();save()}
+function playTone(freq=250,duration=.08){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.frequency.value=freq;osc.type="triangle";
+  gain.gain.value=.045;osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function actionAttack(){playTone(160,.12);notify("⚔ Harakat bajarildi!")}
+function actionRoll(){playTone(320,.08);energy=Math.max(0,energy-5);updateHUD()}
+function jump(){playTone(450,.1);notify("Sakrash!")}
+function actionSkill(){
+ if(energy<15){notify("Energiya yetarli emas!");return}
+ energy-=15;playTone(520,.18);notify("✨ Maxsus harakat!");updateHUD();
+}
+function buy(item,price){
+ if(coins<price){notify("Coin yetarli emas!");return}
+ coins-=price;inventory[item]=(inventory[item]||0)+1;
+ if(item==="potion"){hp=Math.min(100,hp+30);notify("Health Potion sotib olindi!")}
+ else if(item==="energy"){energy=Math.min(100,energy+30);notify("Energy Potion olindi!")}
+ else notify(item+" sotib olindi!");
+ refreshCoins();save();updateHUD();
+}
+function renderInventory(){
+ document.getElementById("invname").textContent=avatar;
+ document.getElementById("invlevel").textContent=level;
+ const list=[
+  ["🧪","Health Potion",inventory.potion],
+  ["⚔️","Bronze Sword",inventory.sword],
+  ["🛡️","Bronze Shield",inventory.shield],
+  ["✨","Energy Potion",inventory.energy],
+  ["🪙","Gold",coins]
+ ];
+ document.getElementById("items").innerHTML=list.map(a=>
+ `<div class="item panel"><div class="emoji">${a[0]}</div><b>${a[2]}</b><small>${a[1]}</small></div>`
+ ).join("");
+ refreshCoins();
+}
+function updateHUD(){
+ document.getElementById("hpbar").style.width=hp+"%";
+ document.getElementById("hptext").textContent=hp;
+ document.getElementById("energybar").style.width=energy+"%";
+ document.getElementById("energytext").textContent=energy;
+ document.getElementById("playername").textContent=avatar.toUpperCase()+" · LV "+String(level).padStart(2,"0");
+}
+function save(){
+ localStorage.setItem("xgame_save",JSON.stringify({avatar,coins,level,xp,hp,energy,inventory,selected,world}));
+}
+function loadSave(){
+ try{
+  let s=JSON.parse(localStorage.getItem("xgame_save"));
+  avatar=s.avatar||"Warrior";coins=s.coins??100;level=s.level||1;
+  xp=s.xp||0;hp=s.hp??100;energy=s.energy??100;
+  inventory=s.inventory||inventory;selected=s.selected||0;world=s.world||"Forgotten Forest";
+ }catch(e){}
+}
+if(localStorage.getItem("xgame_save"))loadSave();
+
+/* CANVAS GAME WORLD */
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
+let frame=0;
+function startCanvas(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+window.addEventListener("resize",()=>{if(screenNow==="game")startCanvas()});
+function drawWorld(){
+ if(screenNow!=="game")return;
+ const w=innerWidth,h=innerHeight;
+ frame++;
+ ctx.clearRect(0,0,w,h);
+ // Dark forest sky
+ let sky=ctx.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,"#101b1c");sky.addColorStop(.55,"#26332b");sky.addColorStop(1,"#17130d");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+ // Moon glow
+ let glow=ctx.createRadialGradient(w*.76,h*.18,2,w*.76,h*.18,120);
+ glow.addColorStop(0,"#c6b57a35");glow.addColorStop(1,"transparent");
  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
- // player
- ctx.beginPath();ctx.arc(player.x,player.y,13,0,Math.PI*2);
- ctx.fillStyle="#9b7746";ctx.fill();
- ctx.strokeStyle="#e2bd7b";ctx.lineWidth=2;ctx.stroke();
- ctx.fillStyle="#21160c";ctx.beginPath();ctx.arc(player.x,player.y-4,5,0,Math.PI*2);ctx.fill();
- // player shadow
- ctx.fillStyle="#0006";ctx.beginPath();ctx.ellipse(player.x+4,player.y+11,12,5,0,0,Math.PI*2);ctx.fill();
- // HUD prompt
- ctx.fillStyle="#c5a36d";ctx.font="12px Georgia";ctx.textAlign="center";
- ctx.fillText("FORGOTTEN FOREST",w/2,25);
- ctx.fillStyle="#7c6a4d";ctx.fillText("YURISH UCHUN JOYSTICKNI BOSHQARING",w/2,h-15);
- // Movement
- if(gameRunning){
-  player.x+=joystick.x*2.5;
-  player.y+=joystick.y*2.5;
-  player.x=Math.max(20,Math.min(w-20,player.x));
-  player.y=Math.max(40,Math.min(h-30,player.y));
+ // Mountain shapes
+ ctx.fillStyle="#111a18";
+ ctx.beginPath();ctx.moveTo(0,h*.53);
+ for(let x=0;x<=w;x+=60)ctx.lineTo(x,h*.38+Math.sin(x*.02+frame*.001)*45);
+ ctx.lineTo(w,h*.55);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
+ // Ground
+ let ground=ctx.createLinearGradient(0,h*.55,0,h);
+ ground.addColorStop(0,"#333329");ground.addColorStop(1,"#090b08");
+ ctx.fillStyle=ground;ctx.fillRect(0,h*.55,w,h*.45);
+ // Path
+ ctx.fillStyle="#5b4a32";ctx.globalAlpha=.3;
+ ctx.beginPath();ctx.moveTo(w*.42,h);ctx.lineTo(w*.48,h*.53);ctx.lineTo(w*.55,h*.53);ctx.lineTo(w*.7,h);ctx.fill();
+ ctx.globalAlpha=1;
+ // trees
+ for(let i=0;i<16;i++){
+  let tx=((i*137+frame*.06)% (w+80))-40;
+  let ty=h*.48+(i%3)*15;
+  let scale=.5+(i%5)*.12;
+  ctx.fillStyle="#151d18";ctx.fillRect(tx-4*scale,ty,8*scale,h-ty);
+  ctx.fillStyle=i%2?"#17241b":"#1e2b20";
+  for(let layer=0;layer<3;layer++){
+   ctx.beginPath();ctx.moveTo(tx,ty-layer*23*scale-55*scale);
+   ctx.lineTo(tx-32*scale,ty-layer*23*scale+10*scale);
+   ctx.lineTo(tx+32*scale,ty-layer*23*scale+10*scale);
+   ctx.fill();
+  }
  }
- requestAnimationFrame(draw);
+ // Fog strips
+ ctx.fillStyle="#c3c3ad09";
+ for(let i=0;i<4;i++)ctx.fillRect(0,h*.48+i*30,w,8);
+ // Character
+ drawPlayer(w/2+playerX,h*.65+playerY);
+ // Location
+ ctx.fillStyle="#d4bd86";ctx.font="13px Georgia";ctx.fillText(world.toUpperCase(),18,h-115);
+ ctx.fillStyle="#b49a6a";ctx.font="11px Georgia";ctx.fillText("Explore the realm",18,h-98);
+ requestAnimationFrame(drawWorld);
 }
-draw();
-
-// Joystick touch/mouse
-const stick=document.getElementById("leftStick");
-function setStick(e){
- const rect=stick.getBoundingClientRect();
- const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
- const x=(e.clientX-cx)/30,y=(e.clientY-cy)/30;
- joystick.x=Math.max(-1,Math.min(1,x));
- joystick.y=Math.max(-1,Math.min(1,y));
+function drawPlayer(x,y){
+ ctx.save();ctx.translate(x,y);
+ // shadow
+ ctx.fillStyle="#0008";ctx.beginPath();ctx.ellipse(0,26,18,6,0,0,Math.PI*2);ctx.fill();
+ // legs
+ ctx.fillStyle="#191916";ctx.fillRect(-10,6,8,21);ctx.fillRect(3,6,8,21);
+ // body cloak
+ ctx.fillStyle=avatar==="Knight"?"#645034":"#263033";
+ ctx.beginPath();ctx.moveTo(-12,-18);ctx.lineTo(12,-18);ctx.lineTo(18,15);ctx.lineTo(-18,15);ctx.fill();
+ // shoulders
+ ctx.fillStyle="#716447";ctx.fillRect(-14,-18,28,8);
+ // head
+ ctx.fillStyle="#9c8867";ctx.beginPath();ctx.arc(0,-27,8,0,Math.PI*2);ctx.fill();
+ // hood
+ ctx.fillStyle="#262621";ctx.beginPath();ctx.arc(0,-28,10,Math.PI,0);ctx.fill();
+ // sword
+ ctx.strokeStyle="#b7b8a8";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(14,-15);ctx.lineTo(25,-37);ctx.stroke();
+ ctx.strokeStyle="#a88a52";ctx.beginPath();ctx.moveTo(10,-13);ctx.lineTo(18,-17);ctx.stroke();
+ ctx.restore();
 }
-stick.addEventListener("pointerdown",e=>{
- stick.setPointerCapture(e.pointerId);setStick(e);
-});
-stick.addEventListener("pointermove",e=>{
- if(e.buttons)setStick(e);
-});
-stick.addEventListener("pointerup",()=>joystick={x:0,y:0});
-stick.addEventListener("pointercancel",()=>joystick={x:0,y:0});
+requestAnimationFrame(drawWorld);
 
-// Keyboard
-window.addEventListener("keydown",e=>{
- keys[e.key.toLowerCase()]=true;
- if(e.key==="Escape"&&gameRunning)pauseGame();
-});
-window.addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
-setInterval(()=>{
- if(gameRunning){
-  joystick.x=(keys.a||keys.arrowleft?-1:0)+(keys.d||keys.arrowright?1:0);
-  joystick.y=(keys.w||keys.arrowup?-1:0)+(keys.s||keys.arrowdown?1:0);
- }
-},30);
+/* JOYSTICK TOUCH + MOUSE */
+const joy=document.getElementById("joystick"),stick=document.getElementById("stick");
+function moveStick(e){
+ const r=joy.getBoundingClientRect();
+ let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+ let max=34,d=Math.hypot(x,y);if(d>max){x=x/d*max;y=y/d*max}
+ stick.style.transform=`translate(${x}px,${y}px)`;
+ moving.x=x/max;moving.y=y/max;
+ playerX+=moving.x*3;playerY+=moving.y*2;
+ playerX=Math.max(-innerWidth*.35,Math.min(innerWidth*.35,playerX));
+ playerY=Math.max(-80,Math.min(80,playerY));
+}
+joy.addEventListener("pointerdown",e=>{joy.setPointerCapture(e.pointerId);moveStick(e)});
+joy.addEventListener("pointermove",e=>{if(e.buttons||e.pressure)moveStick(e)});
+function resetStick(){stick.style.transform="";moving={x:0,y:0}}
+joy.addEventListener("pointerup",resetStick);
+joy.addEventListener("pointercancel",resetStick);
+updateHUD();
 </script>
 </body>
 </html>
