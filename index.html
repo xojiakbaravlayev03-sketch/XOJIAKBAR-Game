@@ -3,1300 +3,551 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>XOJIAKBAR GAME — DARK REALM</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DARK REALM | Xojiakbar Studios</title>
 <style>
 *{box-sizing:border-box}
-:root{
-  --gold:#c7a66a;
-  --gold2:#f1d69a;
-  --bg:#080b09;
-  --panel:#15130e;
-}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--gold2);
-  font-family:Georgia,serif;
-  overflow:hidden;
-  user-select:none;
+ margin:0;background:#030805;color:#d8bd7b;
+ font-family:Georgia,serif;overflow:hidden;touch-action:none
 }
 button{
-  color:var(--gold2);
-  border:1px solid #80663b;
-  background:linear-gradient(180deg,#292016,#100e0a);
-  border-radius:13px;
-  font-family:Georgia,serif;
-  font-weight:bold;
-  letter-spacing:1px;
-  cursor:pointer;
-  transition:.2s;
+ color:#e6cd91;background:linear-gradient(145deg,#292017,#0b0b08);
+ border:1px solid #76603a;border-radius:15px;
+ font-family:Georgia,serif;font-weight:bold;letter-spacing:1px;
+ cursor:pointer;touch-action:manipulation
 }
-button:active{
-  transform:scale(.96);
-  filter:brightness(1.4);
-}
-.screen{
-  display:none;
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-}
-.screen.active{display:flex}
-#intro{
-  background:
-   linear-gradient(180deg,rgba(0,0,0,.2),#080b09),
-   radial-gradient(ellipse at 50% 35%,#38482a,#10180f 55%,#050705);
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  z-index:20;
-}
-.intro-content{
-  padding:25px;
-  animation:fadeIn 2s ease;
-}
-.intro-logo{
-  font-size:13px;
-  letter-spacing:7px;
-  color:#9c8654;
-}
-.intro-title{
-  font-size:clamp(34px,10vw,64px);
-  letter-spacing:7px;
-  margin:24px 0;
-  text-shadow:0 0 25px #b4934a55;
-}
-.intro-sub{
-  letter-spacing:4px;
-  font-size:12px;
-  color:#9e936f;
-}
-.intro-line{
-  height:1px;
-  width:150px;
-  background:var(--gold);
-  margin:25px auto;
-}
-.intro-btn{
-  padding:16px 30px;
-  margin-top:25px;
-}
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-/* MENU */
-#menu{
-  background:
-    linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.92)),
-    radial-gradient(ellipse at 50% 40%,#243322,#080b09);
-  align-items:center;
-  justify-content:center;
-}
-.menu-grid{
-  position:absolute;
-  inset:0;
-  opacity:.12;
-  background-image:
-    linear-gradient(45deg,transparent 48%,#9b8750 49%,transparent 50%),
-    linear-gradient(-45deg,transparent 48%,#9b8750 49%,transparent 50%);
-  background-size:70px 70px;
-}
-.menu-box{
-  position:relative;
-  width:min(88%,420px);
-  text-align:center;
-}
-.brand{
-  position:absolute;
-  top:25px;
-  left:22px;
-  letter-spacing:4px;
-  font-size:17px;
-  z-index:3;
-}
-.gear{
-  position:absolute;
-  top:20px;
-  right:20px;
-  width:52px;
-  height:52px;
-  font-size:20px;
-}
-.menu-title{
-  font-size:clamp(40px,12vw,66px);
-  letter-spacing:8px;
-  margin-bottom:12px;
-  color:#e6c77e;
-  text-shadow:0 0 25px #bb954944;
-}
-.menu-sub{
-  font-size:11px;
-  letter-spacing:5px;
-  color:#887c5d;
-  margin-bottom:38px;
-}
-.menu-btn{
-  width:100%;
-  padding:20px 10px;
-  margin:7px 0;
-  font-size:17px;
-}
-.studio{
-  margin-top:40px;
-  letter-spacing:6px;
-  font-size:11px;
-  color:#786846;
-}
-
-/* AVATAR */
-#avatar{
-  background:radial-gradient(ellipse at center,#211b10,#070807 75%);
-  overflow-y:auto;
-}
-.page-head{
-  text-align:center;
-  padding:22px 15px 10px;
-  letter-spacing:4px;
-  font-size:18px;
-}
-.back{
-  position:absolute;
-  top:18px;
-  left:18px;
-  width:48px;
-  height:48px;
-}
-.avatar-title{
-  text-align:center;
-  font-size:30px;
-  margin:25px 0 8px;
-}
-.avatar-sub{
-  text-align:center;
-  color:#9a8a64;
-  margin-bottom:25px;
-}
-.avatar-cards{
-  display:flex;
-  gap:12px;
-  padding:0 14px;
-}
-.avatar-card{
-  flex:1;
-  border:1px solid #51432b;
-  background:linear-gradient(180deg,#1a1811,#080908);
-  border-radius:22px;
-  padding:10px;
-  text-align:center;
-  min-width:0;
-}
-.avatar-card.selected{
-  border:1px solid #d6b875;
-  box-shadow:0 0 18px #b28d4430;
-}
-.hero-art{
-  height:235px;
-  border-radius:15px;
-  background:
-    radial-gradient(ellipse at 50% 70%,#695a36,#222218 55%,#11120f);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-}
-.hero-art::before{
-  content:"";
-  position:absolute;
-  bottom:0;
-  width:100%;
-  height:50%;
-  background:linear-gradient(transparent,#090a08);
-}
-.hero{
-  position:relative;
-  width:105px;
-  height:185px;
-  animation:heroIdle 3s infinite ease-in-out;
-  filter:drop-shadow(0 0 12px #c0a26322);
-}
-@keyframes heroIdle{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-5px)}
-}
-.helmet{
-  position:absolute;
-  top:8px;
-  left:28px;
-  width:50px;
-  height:56px;
-  background:linear-gradient(90deg,#302e25,#aaa17c,#38352a);
-  border:3px solid #25251f;
-  border-radius:28px 28px 15px 15px;
-  z-index:3;
-}
-.helmet:after{
-  content:"";
-  position:absolute;
-  left:6px;
-  right:6px;
-  top:25px;
-  height:7px;
-  background:#0b0d0b;
-}
-.body{
-  position:absolute;
-  top:54px;
-  left:12px;
-  width:80px;
-  height:105px;
-  clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
-  background:linear-gradient(90deg,#27261e,#847753,#333127);
-  border:2px solid #76633f;
-}
-.shoulder{
-  position:absolute;
-  top:55px;
-  width:32px;
-  height:36px;
-  background:linear-gradient(90deg,#28251c,#938260);
-  border-radius:10px;
-}
-.shoulder.left{left:0}
-.shoulder.right{right:0}
-.leg{
-  position:absolute;
-  top:145px;
-  width:30px;
-  height:35px;
-  background:linear-gradient(90deg,#22211b,#8a7954);
-}
-.leg.left{left:20px}
-.leg.right{right:20px}
-.warrior .body{
-  background:linear-gradient(90deg,#233038,#69767a,#20272b);
-}
-.warrior .helmet{
-  background:linear-gradient(90deg,#222d31,#9aa3a1,#252d30);
-}
-.hero-name{
-  font-size:24px;
-  margin:15px 0 8px;
-}
-.hero-info{
-  color:#998b6b;
-  font-size:14px;
-  margin:8px;
-}
-.select-btn{
-  padding:15px 8px;
-  width:100%;
-  margin-top:10px;
-}
-#avatar .bottom-select{
-  margin:20px 14px 35px;
-  width:calc(100% - 28px);
-  padding:18px;
-  font-size:16px;
-}
-
-/* MAP */
-#map{
-  background:
-   radial-gradient(ellipse at center,#20251a,#080908 75%);
-  overflow:auto;
-}
-.map-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:22px 18px;
-}
-.map-title{
-  text-align:center;
-  font-size:29px;
-  margin:15px 0 25px;
-}
-.coins{
-  color:#e3bf67;
-}
-.region{
-  margin:12px 17px;
-  padding:20px;
-  border:1px solid #433a27;
-  background:linear-gradient(100deg,#1a1912,#0b0c0a);
-  border-radius:17px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  cursor:pointer;
-}
-.region.locked{
-  opacity:.38;
-  filter:grayscale(1);
-}
-.region-name{
-  font-size:17px;
-  font-weight:bold;
-}
-.region-info{
-  color:#998a65;
-  font-size:13px;
-  margin-top:5px;
-}
-.region-arrow{
-  font-size:20px;
-}
-.map-bottom{
-  margin:30px 17px;
-  width:calc(100% - 34px);
-  padding:18px;
-}
-
-/* GAME */
-#game{
-  background:#080c08;
-}
-#world{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-}
-.hud{
-  position:absolute;
-  top:12px;
-  left:12px;
-  background:#090b08cc;
-  border:1px solid #76613b;
-  border-radius:12px;
-  padding:10px;
-  width:205px;
-  font-size:13px;
-  z-index:3;
-}
-.hud-name{
-  font-size:17px;
-  letter-spacing:1px;
-  margin-bottom:7px;
-}
-.bar{
-  width:100%;
-  height:9px;
-  border-radius:20px;
-  background:#29251d;
-  overflow:hidden;
-  margin:5px 0;
-}
-.bar-fill{
-  height:100%;
-  width:100%;
-  transition:width .2s;
-}
-.hp-fill{background:#9d3933}
-.energy-fill{background:#467fa5}
-.hud-small{
-  color:#a89973;
-  font-size:11px;
-}
-.game-top{
-  position:absolute;
-  top:12px;
-  right:12px;
-  display:flex;
-  gap:6px;
-  z-index:3;
-}
-.game-top button{
-  width:48px;
-  height:58px;
-  font-size:18px;
-}
-#joystick{
-  position:absolute;
-  left:22px;
-  bottom:38px;
-  width:165px;
-  height:165px;
-  border-radius:50%;
-  border:2px solid #8e7447aa;
-  background:#17140e88;
-  z-index:5;
-  touch-action:none;
-}
+button:active{transform:scale(.96);background:#48361c}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;top:10px;left:10px;width:min(300px,65vw);
+ background:#050b08e8;border:1px solid #76613b;border-radius:17px;
+ padding:12px;z-index:3;backdrop-filter:blur(6px)}
+#heroName{font-size:20px;letter-spacing:2px;margin-bottom:8px}
+.stat{font-size:13px;margin:7px 0}
+.bar{height:10px;background:#211c16;border-radius:9px;overflow:hidden;margin-top:4px}
+.fill{height:100%;width:100%;transition:width .2s}
+.hp{background:linear-gradient(90deg,#7d2525,#d44949)}
+.energy{background:linear-gradient(90deg,#285878,#62b6dd)}
+.xp{background:linear-gradient(90deg,#a58b3d,#edcf70)}
+#topBtns{position:absolute;right:10px;top:10px;display:flex;gap:7px;z-index:4}
+#topBtns button{width:54px;height:54px;font-size:22px}
+#quest{font-size:12px;margin-top:8px;color:#d4bd84;line-height:1.5}
+#controls{position:absolute;bottom:18px;left:0;width:100%;height:180px;z-index:5;
+ display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px}
 #stick{
-  position:absolute;
-  width:62px;
-  height:62px;
-  border-radius:50%;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  background:linear-gradient(145deg,#b89a5e,#44341b);
-  border:2px solid #b99b60;
-  box-shadow:0 0 20px #b18a4344;
+ width:140px;height:140px;border:2px solid #987d46;border-radius:50%;
+ background:#1a1710aa;position:relative;touch-action:none
 }
-.actions{
-  position:absolute;
-  right:20px;
-  bottom:35px;
-  display:grid;
-  grid-template-columns:75px 75px;
-  gap:12px;
-  z-index:5;
+#knob{
+ position:absolute;width:58px;height:58px;left:39px;top:39px;border-radius:50%;
+ background:radial-gradient(circle,#b99c60,#59421f);border:2px solid #c8a960;
+ box-shadow:0 0 15px #b18c4566
 }
-.action{
-  width:75px;
-  height:75px;
-  border-radius:50%;
-  font-size:25px;
-  background:radial-gradient(#59452a,#18130d);
-  box-shadow:0 0 12px #bb965033;
+#actions{display:grid;grid-template-columns:repeat(2,76px);gap:12px}
+.action{width:76px;height:76px;border-radius:50%;font-size:25px;
+ background:radial-gradient(circle,#30251a,#0b0b08)}
+#message{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);
+ color:#e9d092;text-align:center;font-size:20px;z-index:7;pointer-events:none;
+ text-shadow:0 0 12px #b99b50;opacity:0;transition:opacity .3s}
+#panel{
+ position:absolute;inset:0;background:#020704ee;z-index:10;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:25px;text-align:center;overflow:auto
 }
-#message{
-  position:absolute;
-  top:45%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  text-align:center;
-  padding:15px 20px;
-  border:1px solid #927747;
-  background:#090b08dd;
-  border-radius:14px;
-  font-size:14px;
-  display:none;
-  z-index:6;
-  max-width:85%;
-}
-#quest{
-  position:absolute;
-  top:135px;
-  left:12px;
-  width:205px;
-  background:#0a0c09cc;
-  border:1px solid #675533;
-  padding:10px;
-  border-radius:12px;
-  font-size:12px;
-  z-index:3;
-}
-.quest-title{
-  color:#e0c179;
-  margin-bottom:6px;
-}
-.quest-progress{
-  color:#a69a78;
-  margin-top:6px;
-}
-#game-map{
-  display:none;
-  position:absolute;
-  inset:0;
-  background:#090c08f5;
-  z-index:10;
-  padding:20px;
-  overflow:auto;
-}
-#game-map h2{text-align:center}
-#game-map button{
-  width:100%;
-  padding:17px;
-  margin:8px 0;
-}
-
-/* SETTINGS */
-#settings{
-  background:radial-gradient(ellipse,#201a10,#070807);
-  justify-content:center;
-  align-items:center;
-}
-.settings-box{
-  width:85%;
-  max-width:400px;
-  text-align:center;
-}
-.settings-box h1{
-  letter-spacing:5px;
-}
-.settings-box button{
-  padding:16px;
-  width:100%;
-  margin:10px 0;
-}
-input[type=range]{width:100%;accent-color:#b79a5c}
-
-/* mobile */
-@media(max-width:380px){
-  .hero-art{height:200px}
-  .hero{transform:scale(.85)}
-  .avatar-title{font-size:25px}
-  .avatar-cards{gap:8px}
-  #joystick{width:135px;height:135px}
-  .actions{grid-template-columns:65px 65px}
-  .action{width:65px;height:65px}
+#panel h1{font-size:clamp(42px,12vw,72px);letter-spacing:10px;
+ line-height:1.1;margin:10px;color:#d9bd79;text-shadow:0 0 30px #95753a44}
+#panel h2{letter-spacing:5px;color:#d9bd79}
+#panel .sub{letter-spacing:5px;font-size:12px;color:#87764e;margin:18px 0}
+#panel .story{font-size:18px;line-height:1.8;color:#a89b7c;max-width:500px}
+.menuBtns{width:min(480px,92vw);display:grid;gap:13px;margin-top:30px}
+.menuBtns button{min-height:66px;font-size:17px}
+#panel small{margin-top:32px;letter-spacing:6px;color:#756544}
+.hidden{display:none!important}
+.mapCard{width:min(520px,90vw);padding:18px;margin:9px 0;text-align:left}
+.mapCard strong{font-size:20px}
+.mapCard span{display:block;margin-top:8px;color:#9d9376}
+#toast{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);
+ z-index:9;background:#15150d;border:1px solid #ab8d51;padding:14px 20px;
+ border-radius:12px;display:none;color:#e8ce8f;text-align:center}
+@media(max-height:650px){
+ #controls{height:135px}
+ #stick{width:115px;height:115px}
+ #knob{left:28px;top:28px}
+ .action{width:62px;height:62px}
+ #actions{grid-template-columns:repeat(2,62px)}
 }
 </style>
 </head>
-
 <body>
 
-<!-- INTRO -->
-<section id="intro" class="screen active">
-  <div class="intro-content">
-    <div class="intro-logo">XOJIAKBAR STUDIOS</div>
-    <div class="intro-line"></div>
-    <div class="intro-title">DARK REALM</div>
-    <div class="intro-sub">A WORLD LOST IN SHADOW</div>
-    <div class="intro-line"></div>
-    <p style="color:#a59a7c;line-height:1.8">
-      A forgotten world awaits.<br>
-      Your journey begins beyond the mist.
-    </p>
-    <button class="intro-btn" onclick="enterMenu()">ENTER THE REALM →</button>
-  </div>
-</section>
+<canvas id="game"></canvas>
 
-<!-- START MENU -->
-<section id="menu" class="screen">
-  <div class="menu-grid"></div>
-  <div class="brand">⚔ XOJIAKBAR GAME</div>
-  <button class="gear" onclick="showSettings()">⚙</button>
+<div id="hud" class="hidden">
+ <div id="heroName">WARRIOR · LV 01</div>
+ <div class="stat">HP <span id="hpText">100/100</span>
+  <div class="bar"><div class="fill hp" id="hpBar"></div></div>
+ </div>
+ <div class="stat">ENERGY <span id="energyText">100/100</span>
+  <div class="bar"><div class="fill energy" id="energyBar"></div></div>
+ </div>
+ <div class="stat">XP <span id="xpText">0/100</span>
+  <div class="bar"><div class="fill xp" id="xpBar"></div></div>
+ </div>
+ <div id="quest">✦ QUEST<br>Kristallarni yig‘ing: 0/5</div>
+</div>
 
-  <div class="menu-box">
-    <div class="menu-title">DARK REALM</div>
-    <div class="menu-sub">A WORLD LOST IN SHADOW</div>
-    <button class="menu-btn" onclick="newGame()">▶ START GAME</button>
-    <button class="menu-btn" onclick="continueGame()">CONTINUE</button>
-    <button class="menu-btn" onclick="showSettings()">⚙ SETTINGS</button>
-    <div class="studio">XOJIAKBAR STUDIOS</div>
-  </div>
-</section>
+<div id="topBtns" class="hidden">
+ <button id="bagBtn" title="Inventory">🎒</button>
+ <button id="mapBtn" title="World Map">🌍</button>
+ <button id="settingsBtn" title="Settings">⚙</button>
+</div>
 
-<!-- AVATAR -->
-<section id="avatar" class="screen">
-  <button class="back" onclick="goMenu()">←</button>
-  <div class="page-head">CHARACTER</div>
-  <div class="avatar-title">AVATAR TANLASH</div>
-  <div class="avatar-sub">Boshlang‘ich avatarlar — bepul</div>
+<div id="controls" class="hidden">
+ <div id="stick"><div id="knob"></div></div>
+ <div id="actions">
+  <button class="action" id="jumpBtn">⬆</button>
+  <button class="action" id="attackBtn">⚔</button>
+  <button class="action" id="dashBtn">➤</button>
+  <button class="action" id="skillBtn">✦</button>
+ </div>
+</div>
 
-  <div class="avatar-cards">
-    <div class="avatar-card selected" id="warriorCard" onclick="chooseHero('warrior')">
-      <div class="hero-art">
-        <div class="hero warrior">
-          <div class="helmet"></div>
-          <div class="shoulder left"></div>
-          <div class="shoulder right"></div>
-          <div class="body"></div>
-          <div class="leg left"></div>
-          <div class="leg right"></div>
-        </div>
-        <span style="position:absolute;bottom:25px;right:15px;font-size:26px">⚔</span>
-      </div>
-      <div class="hero-name">WARRIOR</div>
-      <div class="hero-info">Jangchi · LV 01</div>
-      <div style="margin:15px">FREE</div>
-    </div>
+<div id="message"></div>
+<div id="toast"></div>
 
-    <div class="avatar-card" id="knightCard" onclick="chooseHero('knight')">
-      <div class="hero-art">
-        <div class="hero knight">
-          <div class="helmet"></div>
-          <div class="shoulder left"></div>
-          <div class="shoulder right"></div>
-          <div class="body"></div>
-          <div class="leg left"></div>
-          <div class="leg right"></div>
-        </div>
-        <span style="position:absolute;bottom:25px;right:15px;font-size:26px">🛡</span>
-      </div>
-      <div class="hero-name">KNIGHT</div>
-      <div class="hero-info">Ritsar · LV 01</div>
-      <div style="margin:15px">FREE</div>
-    </div>
-  </div>
-
-  <button class="bottom-select" onclick="goMap()">AVATAR TANLASH →</button>
-</section>
-
-<!-- WORLD MAP -->
-<section id="map" class="screen">
-  <div class="map-head">
-    <button class="back" onclick="goAvatar()">←</button>
-    <div style="text-align:center;letter-spacing:3px">WORLD MAP</div>
-    <div class="coins">🪙 <span id="mapCoins">100</span></div>
-  </div>
-  <div class="map-title">DUNYO XARITASI</div>
-
-  <div id="regions"></div>
-
-  <button class="map-bottom" onclick="goAvatar()">AVATAR</button>
-</section>
-
-<!-- GAME -->
-<section id="game" class="screen">
-  <canvas id="world"></canvas>
-
-  <div class="hud">
-    <div class="hud-name" id="hudName">WARRIOR · LV 01</div>
-    <div>HP <span id="hpText">100/100</span></div>
-    <div class="bar"><div class="bar-fill hp-fill" id="hpBar"></div></div>
-    <div>ENERGY <span id="energyText">100/100</span></div>
-    <div class="bar"><div class="bar-fill energy-fill" id="energyBar"></div></div>
-    <div class="hud-small">XP: <span id="xpText">0</span> / <span id="xpTarget">100</span></div>
-    <div class="hud-small">🪙 <span id="coins">100</span></div>
-  </div>
-
-  <div class="game-top">
-    <button onclick="openBag()" title="Bag">🎒</button>
-    <button onclick="showMap()" title="Map">🌍</button>
-    <button onclick="showSettings()" title="Settings">⚙</button>
-  </div>
-
-  <div id="quest">
-    <div class="quest-title">✦ QUEST</div>
-    <div id="questText">Forgotten Forest bilan tanish.</div>
-    <div class="quest-progress" id="questProgress">Kristallar: 0/5</div>
-  </div>
-
-  <div id="message"></div>
-
-  <div id="joystick">
-    <div id="stick"></div>
-  </div>
-
-  <div class="actions">
-    <button class="action" onclick="jump()">⬆</button>
-    <button class="action" onclick="collect()">✕</button>
-    <button class="action" onclick="dash()">➤</button>
-    <button class="action" onclick="interact()">✦</button>
-  </div>
-
-  <div id="game-map">
-    <h2>WORLD MAP</h2>
-    <div id="gameRegions"></div>
-    <button onclick="closeMap()">BACK TO GAME</button>
-  </div>
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="screen">
-  <button class="back" onclick="closeSettings()">←</button>
-  <div class="settings-box">
-    <h1>SETTINGS</h1>
-    <p>MUSIC</p>
-    <input type="range" min="0" max="100" value="30" id="musicVolume">
-    <p id="musicLabel">30%</p>
-    <button onclick="toggleMusic()" id="musicBtn">♫ MUSIC ON / OFF</button>
-    <button onclick="closeSettings()">BACK</button>
-  </div>
-</section>
+<div id="panel">
+ <div class="sub">XOJIAKBAR STUDIOS</div>
+ <div style="width:150px;height:1px;background:#a88b4c"></div>
+ <h1>DARK<br>REALM</h1>
+ <div class="sub">A WORLD LOST IN SHADOW</div>
+ <p class="story">A forgotten world awaits.<br>Your journey begins beyond the mist.</p>
+ <div class="menuBtns">
+  <button id="startBtn">▶ &nbsp; ENTER THE REALM</button>
+  <button id="continueBtn">CONTINUE</button>
+  <button id="menuSettings">⚙ &nbsp; SETTINGS</button>
+ </div>
+ <small>XOJIAKBAR STUDIOS</small>
+</div>
 
 <script>
-/* ---------------- SAVE DATA ---------------- */
+/* =========================
+   DARK REALM V2
+   XOJIAKBAR STUDIOS
+========================= */
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const panel=document.getElementById('panel');
+const hud=document.getElementById('hud');
+const controls=document.getElementById('controls');
+const topBtns=document.getElementById('topBtns');
+const knob=document.getElementById('knob');
+const stick=document.getElementById('stick');
 
-const defaultSave={
-  hero:"warrior",
-  level:1,
-  xp:0,
-  coins:100,
-  crystals:0,
-  region:"forest",
-  x:0,
-  y:0,
-  music:true
+let W=0,H=0,dpr=1;
+function resize(){
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*dpr;canvas.height=H*dpr;
+ canvas.style.width=W+'px';canvas.style.height=H+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',resize);resize();
+
+const saved=JSON.parse(localStorage.getItem('darkRealmSave')||'null');
+const player={
+ x:saved?.x||0,z:saved?.z||0,
+ hp:saved?.hp||100,energy:100,xp:saved?.xp||0,
+ level:saved?.level||1,crystals:saved?.crystals||0,
+ kills:saved?.kills||0,region:saved?.region||0,
+ inventory:saved?.inventory||0
 };
 
-let save=JSON.parse(localStorage.getItem("darkRealmSave")||"null")||{...defaultSave};
-
-function persist(){
-  localStorage.setItem("darkRealmSave",JSON.stringify(save));
-}
-
-/* ---------------- SCREEN SYSTEM ---------------- */
-
-function screen(id){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-}
-
-function enterMenu(){
-  screen("menu");
-  musicStart();
-}
-
-function goMenu(){screen("menu")}
-function goAvatar(){screen("avatar")}
-function goMap(){renderMap();screen("map")}
-function newGame(){
-  save={...defaultSave};
-  persist();
-  selectedHero="warrior";
-  screen("avatar");
-}
-function continueGame(){
-  if(!localStorage.getItem("darkRealmSave")){
-    newGame();
-    return;
-  }
-  selectedHero=save.hero||"warrior";
-  renderMap();
-  screen("map");
-}
-
-/* ---------------- HERO ---------------- */
-
-let selectedHero=save.hero||"warrior";
-
-function chooseHero(type){
-  selectedHero=type;
-  document.getElementById("warriorCard").classList.toggle("selected",type==="warrior");
-  document.getElementById("knightCard").classList.toggle("selected",type==="knight");
-}
-
-/* ---------------- MAP ---------------- */
-
-const regions=[
- {id:"forest",name:"🌲 Forgotten Forest",desc:"Starting Region",level:1},
- {id:"ruins",name:"🏚 Ancient Ruins",desc:"Level 5 required",level:5},
- {id:"mountains",name:"⛰ Dark Mountains",desc:"Level 10 required",level:10},
- {id:"castle",name:"🏰 King's Castle",desc:"Special region",level:15},
- {id:"dungeon",name:"🕯 Shadow Dungeon",desc:"Challenge region",level:20}
-];
-
-function renderMap(){
-  document.getElementById("mapCoins").textContent=save.coins;
-  const html=regions.map(r=>{
-    const unlocked=save.level>=r.level;
-    return `<div class="region ${unlocked?"":"locked"}" onclick="enterRegion('${r.id}')">
-      <div>
-        <div class="region-name">${r.name}</div>
-        <div class="region-info">${unlocked?r.desc:"🔒 Level "+r.level+" required"}</div>
-      </div>
-      <div class="region-arrow">${unlocked?"▶":"🔒"}</div>
-    </div>`;
-  }).join("");
-  document.getElementById("regions").innerHTML=html;
-  document.getElementById("gameRegions").innerHTML=html;
-}
-
-function enterRegion(id){
-  const region=regions.find(r=>r.id===id);
-  if(!region)return;
-  if(save.level<region.level){
-    toast("Bu hudud uchun Level "+region.level+" kerak!");
-    return;
-  }
-  save.region=id;
-  save.x=0;
-  save.y=0;
-  persist();
-  startGame();
-}
-
-/* ---------------- GAME ENGINE ---------------- */
-
-const canvas=document.getElementById("world");
-const ctx=canvas.getContext("2d");
-
-let player={x:0,y:0,dir:0,moving:false};
-let crystals=[];
-let trees=[];
-let particles=[];
-let gameRunning=false;
+let playing=false,paused=false,screen='menu';
+let joy={x:0,y:0};
+let keys={};
+let attackFlash=0,skillFlash=0,toastTimer=0;
+let musicOn=true,musicVolume=.35;
+let audioCtx=null;
+let enemies=[],crystals=[],trees=[],particles=[];
 let lastTime=0;
-let crystalCollected=0;
-let messageTimer=null;
-let movement={x:0,y:0};
-let camera={x:0,y:0};
 
-function resize(){
-  canvas.width=innerWidth*devicePixelRatio;
-  canvas.height=innerHeight*devicePixelRatio;
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+function save(){
+ localStorage.setItem('darkRealmSave',JSON.stringify(player));
 }
-addEventListener("resize",resize);
-resize();
+function initWorld(){
+ trees=[];crystals=[];enemies=[];
+ for(let i=0;i<95;i++){
+  trees.push({x:Math.random()*1800-900,z:Math.random()*1800-900,
+   size:30+Math.random()*50});
+ }
+ for(let i=0;i<18;i++){
+  crystals.push({x:Math.random()*600-300,z:Math.random()*600-300,
+   active:true,shine:Math.random()*6});
+ }
+ for(let i=0;i<9;i++){
+  enemies.push({x:Math.random()*500-250,z:Math.random()*500-250,
+   hp:3,alive:true,walk:Math.random()*6});
+ }
+}
+initWorld();
 
-function startGame(){
-  screen("game");
-  player.x=save.x||0;
-  player.y=save.y||0;
-  crystalCollected=0;
-  crystals=[];
-  trees=[];
-  particles=[];
-  generateWorld();
-  gameRunning=true;
-  lastTime=performance.now();
-  updateHUD();
-  requestAnimationFrame(loop);
-  toast("Forgotten Forest — sayohating boshlandi!");
+function showToast(text){
+ const t=document.getElementById('toast');
+ t.textContent=text;t.style.display='block';toastTimer=2;
+}
+function message(text){
+ const m=document.getElementById('message');
+ m.innerHTML=text;m.style.opacity=1;
+ setTimeout(()=>m.style.opacity=0,1200);
+}
+function unlockAudio(){
+ if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+}
+function sound(freq=440,dur=.12,type='sine'){
+ if(!musicOn)return;
+ try{
+  unlockAudio();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.value=musicVolume*.08;
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+  o.stop(audioCtx.currentTime+dur);
+ }catch(e){}
+}
+function enterGame(){
+ unlockAudio();
+ screen='game';playing=true;paused=false;
+ panel.classList.add('hidden');
+ hud.classList.remove('hidden');controls.classList.remove('hidden');
+ topBtns.classList.remove('hidden');
+ canvas.style.display='block';
+ message('THE FOREST AWAKENS');
+ sound(240,.4);
+ updateHUD();
+}
+function backMenu(){
+ playing=false;paused=false;screen='menu';
+ panel.classList.remove('hidden');
+ hud.classList.add('hidden');controls.classList.add('hidden');
+ topBtns.classList.add('hidden');
+ panel.innerHTML=`
+ <div class="sub">XOJIAKBAR STUDIOS</div>
+ <div style="width:150px;height:1px;background:#a88b4c"></div>
+ <h1>DARK<br>REALM</h1>
+ <div class="sub">A WORLD LOST IN SHADOW</div>
+ <p class="story">A forgotten world awaits.<br>Your journey begins beyond the mist.</p>
+ <div class="menuBtns">
+ <button id="startBtn">▶ &nbsp; START GAME</button>
+ <button id="continueBtn">CONTINUE</button>
+ <button id="menuSettings">⚙ &nbsp; SETTINGS</button></div>
+ <small>XOJIAKBAR STUDIOS</small>`;
+ bindMenu();
+}
+function bindMenu(){
+ document.getElementById('startBtn').onclick=()=>{
+  Object.assign(player,{x:0,z:0,hp:100,energy:100,xp:0,level:1,crystals:0,kills:0});
+  initWorld();save();enterGame();
+ };
+ document.getElementById('continueBtn').onclick=()=>enterGame();
+ document.getElementById('menuSettings').onclick=()=>settings();
+}
+bindMenu();
+document.getElementById('startBtn').onclick=()=>{unlockAudio();enterGame()};
+document.getElementById('continueBtn').onclick=()=>{unlockAudio();enterGame()};
+
+function settings(){
+ screen='settings';paused=true;
+ panel.classList.remove('hidden');
+ panel.innerHTML=`
+ <button onclick="closePanel()" style="position:absolute;top:25px;left:25px;padding:14px 24px">←</button>
+ <h2 style="font-size:38px">SETTINGS</h2>
+ <p class="story">MUSIC</p>
+ <input id="volume" type="range" min="0" max="100" value="${musicVolume*100}" style="width:min(85vw,450px);accent-color:#b69a5c">
+ <p id="volText">${Math.round(musicVolume*100)}%</p>
+ <button class="menuBtns" onclick="toggleMusic()" id="musicToggle" style="padding:20px">♫ MUSIC ${musicOn?'ON':'OFF'}</button>
+ <button class="menuBtns" onclick="closePanel()" style="padding:20px;margin-top:15px">BACK</button>`;
+ document.getElementById('volume').oninput=e=>{
+  musicVolume=e.target.value/100;
+  document.getElementById('volText').textContent=e.target.value+'%';
+ };
+}
+function closePanel(){
+ panel.classList.add('hidden');
+ paused=false;screen='game';
+}
+window.closePanel=closePanel;
+window.toggleMusic=()=>{
+ musicOn=!musicOn;
+ const b=document.getElementById('musicToggle');
+ if(b)b.textContent='♫ MUSIC '+(musicOn?'ON':'OFF');
+ sound(450,.1);
+};
+
+document.getElementById('settingsBtn').onclick=settings;
+document.getElementById('mapBtn').onclick=worldMap;
+document.getElementById('bagBtn').onclick=inventory;
+
+function worldMap(){
+ paused=true;screen='map';
+ panel.classList.remove('hidden');
+ panel.innerHTML=`<h2>WORLD MAP</h2>
+ <button class="mapCard" onclick="selectRegion(0)">🌲 <strong>Forgotten Forest</strong><span>Starting Region · Open</span> ▶</button>
+ <button class="mapCard" onclick="selectRegion(1)">🏚 <strong>Ancient Ruins</strong><span>Level 5 required</span> 🔒</button>
+ <button class="mapCard" onclick="selectRegion(2)">▲ <strong>Dark Mountains</strong><span>Level 10 required</span> 🔒</button>
+ <button class="mapCard" onclick="selectRegion(3)">🏰 <strong>King's Castle</strong><span>Level 15 required</span> 🔒</button>
+ <button class="mapCard" onclick="selectRegion(4)">☠ <strong>Shadow Dungeon</strong><span>Level 20 required</span> 🔒</button>
+ <button class="menuBtns" onclick="closePanel()" style="padding:20px;margin-top:10px">BACK TO GAME</button>`;
+}
+window.selectRegion=(n)=>{
+ if(n===0){player.region=0;closePanel();message('FORGOTTEN FOREST');}
+ else if(player.level>=n*5){player.region=n;closePanel();message('REGION UNLOCKED');}
+ else showToast('LEVEL '+(n*5)+' REQUIRED');
+};
+function inventory(){
+ paused=true;screen='inventory';
+ panel.classList.remove('hidden');
+ panel.innerHTML=`<h2>INVENTORY</h2>
+ <p class="story">✦ Crystals: ${player.crystals}<br>
+ ⚔ Defeated: ${player.kills}<br>
+ 🧪 Items: ${player.inventory}<br>
+ ⭐ Level: ${player.level}</p>
+ <button class="menuBtns" onclick="closePanel()" style="padding:20px">BACK</button>`;
 }
 
-function generateWorld(){
-  for(let i=0;i<60;i++){
-    trees.push({
-      x:Math.random()*2400-1200,
-      y:Math.random()*2400-1200,
-      size:35+Math.random()*65
-    });
+/* Joystick */
+let stickActive=false,stickRect;
+function stickMove(e){
+ const r=stick.getBoundingClientRect();
+ const cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy;
+ const max=r.width*.36;
+ const len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ joy.x=dx/max;joy.y=dy/max;
+ knob.style.transform=`translate(${dx}px,${dy}px)`;
+}
+stick.addEventListener('pointerdown',e=>{
+ stickActive=true;stick.setPointerCapture(e.pointerId);stickMove(e);
+});
+stick.addEventListener('pointermove',e=>{if(stickActive)stickMove(e)});
+function resetStick(){
+ stickActive=false;joy.x=joy.y=0;knob.style.transform='translate(0,0)';
+}
+stick.addEventListener('pointerup',resetStick);
+stick.addEventListener('pointercancel',resetStick);
+
+/* Keyboard */
+window.addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+ if(e.key==='Escape'&&playing){
+  if(panel.classList.contains('hidden'))settings();else closePanel();
+ }
+});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+let jumpTimer=0,dashTimer=0;
+function jump(){jumpTimer=.35;sound(540,.1)}
+function attack(){
+ if(!playing||paused)return;
+ attackFlash=.3;sound(170,.18,'sawtooth');
+ enemies.forEach(e=>{
+  if(e.alive&&Math.hypot(e.x-player.x,e.z-player.z)<95){
+   e.hp--;
+   if(e.hp<=0){
+    e.alive=false;player.kills++;player.xp+=35;
+    showToast('ENEMY DEFEATED +35 XP');
+    checkLevel();save();
+   }
   }
-  for(let i=0;i<14;i++){
-    crystals.push({
-      x:Math.random()*800-400,
-      y:Math.random()*800-400,
-      got:false,
-      glow:Math.random()*6
-    });
+ });
+}
+function dash(){
+ if(player.energy<20)return showToast('ENERGY NOT ENOUGH');
+ player.energy-=20;dashTimer=.2;sound(700,.1);
+}
+function skill(){
+ if(player.energy<40)return showToast('ENERGY NOT ENOUGH');
+ player.energy-=40;skillFlash=.7;sound(800,.3);
+ enemies.forEach(e=>{
+  if(e.alive&&Math.hypot(e.x-player.x,e.z-player.z)<170){
+   e.hp-=2;if(e.hp<=0){e.alive=false;player.kills++;player.xp+=35}
   }
+ });
+ checkLevel();save();
+}
+document.getElementById('jumpBtn').onclick=jump;
+document.getElementById('attackBtn').onclick=attack;
+document.getElementById('dashBtn').onclick=dash;
+document.getElementById('skillBtn').onclick=skill;
+
+function checkLevel(){
+ while(player.xp>=player.level*100){
+  player.xp-=player.level*100;player.level++;
+  player.hp=100;player.energy=100;
+  showToast('LEVEL UP! LV '+player.level);
+  sound(900,.4);
+ }
+}
+function updateHUD(){
+ document.getElementById('heroName').textContent=`WARRIOR · LV ${String(player.level).padStart(2,'0')}`;
+ document.getElementById('hpText').textContent=Math.floor(player.hp)+'/100';
+ document.getElementById('energyText').textContent=Math.floor(player.energy)+'/100';
+ document.getElementById('xpText').textContent=player.xp+'/'+(player.level*100);
+ document.getElementById('hpBar').style.width=player.hp+'%';
+ document.getElementById('energyBar').style.width=player.energy+'%';
+ document.getElementById('xpBar').style.width=(player.xp/(player.level*100)*100)+'%';
+ document.getElementById('quest').innerHTML=`✦ QUEST<br>Kristallar: ${player.crystals}/5<br>Mag'lub etilgan: ${player.kills}`;
 }
 
-function loop(t){
-  if(!gameRunning)return;
-  let dt=Math.min((t-lastTime)/1000,.04);
-  lastTime=t;
-  update(dt);
-  draw();
-  requestAnimationFrame(loop);
+/* Camera / world rendering */
+function worldPos(x,z){
+ return {x:W/2+(x-player.x),y:H*.52+(z-player.z)*.65};
+}
+function drawBackground(){
+ const g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#061009');g.addColorStop(.55,'#07130a');g.addColorStop(1,'#020604');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // mist
+ for(let i=0;i<5;i++){
+  const y=(H*.2+i*H*.19+Math.sin(Date.now()/2500+i)*30);
+  const mg=ctx.createRadialGradient(W*.5,y,5,W*.5,y,W*.65);
+  mg.addColorStop(0,'rgba(42,61,39,.11)');mg.addColorStop(1,'transparent');
+  ctx.fillStyle=mg;ctx.fillRect(0,y-90,W,180);
+ }
+}
+function drawTree(t){
+ const p=worldPos(t.x,t.z);
+ if(p.x<-100||p.x>W+100||p.y<-150||p.y>H+150)return;
+ const s=t.size;
+ ctx.fillStyle='#17180d';ctx.fillRect(p.x-s*.12,p.y-s*.15,s*.24,s*.7);
+ for(let j=0;j<3;j++){
+  ctx.beginPath();ctx.moveTo(p.x,p.y-s*(1.6-j*.45));
+  ctx.lineTo(p.x-s*(.75-j*.12),p.y+s*(.25-j*.25));
+  ctx.lineTo(p.x+s*(.75-j*.12),p.y+s*(.25-j*.25));
+  ctx.closePath();ctx.fillStyle=['#0c2415','#102b18','#16351c'][j];ctx.fill();
+  ctx.strokeStyle='#28432a';ctx.lineWidth=1;ctx.stroke();
+ }
+}
+function drawCrystal(c){
+ if(!c.active)return;
+ const p=worldPos(c.x,c.z),shine=Math.sin(Date.now()/400+c.shine)*4;
+ if(p.x<-40||p.x>W+40||p.y<-50||p.y>H+50)return;
+ ctx.save();ctx.translate(p.x,p.y+shine);
+ ctx.shadowColor='#d8bd69';ctx.shadowBlur=18;
+ ctx.fillStyle='#c5a953';ctx.beginPath();
+ ctx.moveTo(0,-18);ctx.lineTo(11,0);ctx.lineTo(0,18);ctx.lineTo(-11,0);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff0ad';ctx.fillRect(-2,-12,4,8);
+ ctx.restore();
+}
+function drawEnemy(e){
+ if(!e.alive)return;
+ const p=worldPos(e.x,e.z);
+ if(p.x<-50||p.x>W+50||p.y<-50||p.y>H+50)return;
+ ctx.fillStyle='#180c0d';ctx.beginPath();ctx.ellipse(p.x,p.y+14,16,7,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#352b28';ctx.fillRect(p.x-10,p.y-5,20,23);
+ ctx.fillStyle='#211716';ctx.beginPath();ctx.arc(p.x,p.y-10,12,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#e14936';ctx.fillRect(p.x-5,p.y-12,3,2);ctx.fillRect(p.x+3,p.y-12,3,2);
+}
+function drawPlayer(){
+ const x=W/2,y=H*.52;
+ // shadow
+ ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(x,y+29,25,10,0,0,Math.PI*2);ctx.fill();
+ // legs
+ ctx.fillStyle='#29231a';ctx.fillRect(x-9,y+9,8,20);ctx.fillRect(x+2,y+9,8,20);
+ // armor body
+ ctx.fillStyle='#32403b';ctx.beginPath();ctx.moveTo(x-18,y-7);ctx.lineTo(x+18,y-7);
+ ctx.lineTo(x+23,y+15);ctx.lineTo(x-23,y+15);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#a68c54';ctx.stroke();
+ // shoulder armor
+ ctx.fillStyle='#6c603d';ctx.fillRect(x-20,y-7,8,7);ctx.fillRect(x+12,y-7,8,7);
+ // head
+ ctx.fillStyle='#b6a98d';ctx.beginPath();ctx.arc(x,y-17,12,0,Math.PI*2);ctx.fill();
+ // helmet
+ ctx.fillStyle='#777763';ctx.beginPath();ctx.arc(x,y-19,13,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillRect(x-12,y-20,24,6);
+ ctx.fillStyle='#d9bd78';ctx.fillRect(x-9,y-15,18,2);
+ // sword
+ ctx.save();ctx.translate(x+19,y+3);
+ if(attackFlash>0)ctx.rotate(-.9);
+ ctx.fillStyle='#b7b9b0';ctx.fillRect(0,-23,4,23);
+ ctx.fillStyle='#9e7d43';ctx.fillRect(-5,-3,14,4);
+ ctx.restore();
+ if(attackFlash>0){
+  ctx.beginPath();ctx.arc(x,y,55,0,Math.PI*2);
+  ctx.strokeStyle='#d5b766';ctx.lineWidth=3;ctx.stroke();
+ }
+ if(skillFlash>0){
+  const a=skillFlash/.7;
+  ctx.beginPath();ctx.arc(x,y,130*a,0,Math.PI*2);
+  ctx.strokeStyle=`rgba(224,194,111,${a})`;ctx.lineWidth=5;ctx.stroke();
+ }
+}
+function drawWorld(){
+ drawBackground();
+ trees.sort((a,b)=>a.z-b.z).forEach(drawTree);
+ crystals.forEach(drawCrystal);
+ enemies.forEach(drawEnemy);
+ drawPlayer();
+ // vignette
+ const v=ctx.createRadialGradient(W/2,H/2,H*.2,W/2,H/2,H*.7);
+ v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.55)');
+ ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
 }
 
 function update(dt){
-  player.moving=!!(movement.x||movement.y);
-  if(player.moving){
-    const speed=125;
-    player.x+=movement.x*speed*dt;
-    player.y+=movement.y*speed*dt;
-    if(movement.x)player.dir=movement.x;
+ if(!playing||paused)return;
+ let dx=joy.x,dz=joy.y;
+ if(keys['w']||keys['arrowup'])dz-=1;
+ if(keys['s']||keys['arrowdown'])dz+=1;
+ if(keys['a']||keys['arrowleft'])dx-=1;
+ if(keys['d']||keys['arrowright'])dx+=1;
+ const len=Math.hypot(dx,dz);
+ if(len>1){dx/=len;dz/=len}
+ const speed=dashTimer>0?460:170;
+ player.x+=dx*speed*dt;
+ player.z+=dz*speed*dt;
+ player.energy=Math.min(100,player.energy+13*dt);
+ if(jumpTimer>0)jumpTimer-=dt;
+ if(dashTimer>0)dashTimer-=dt;
+ if(attackFlash>0)attackFlash-=dt;
+ if(skillFlash>0)skillFlash-=dt;
+ // crystal collection
+ crystals.forEach(c=>{
+  if(c.active&&Math.hypot(c.x-player.x,c.z-player.z)<35){
+   c.active=false;player.crystals++;player.xp+=15;
+   showToast('CRYSTAL +15 XP');sound(950,.12);
+   checkLevel();save();
   }
-  camera.x=player.x;
-  camera.y=player.y;
-
-  crystals.forEach(c=>{
-    c.glow+=dt*3;
-  });
-
-  particles.forEach(p=>{
-    p.x+=p.vx*dt;
-    p.y+=p.vy*dt;
-    p.life-=dt;
-  });
-  particles=particles.filter(p=>p.life>0);
+ });
+ // enemy approach
+ enemies.forEach(e=>{
+  if(!e.alive)return;
+  const ex=player.x-e.x,ez=player.z-e.z,d=Math.hypot(ex,ez);
+  if(d<260&&d>30){e.x+=ex/d*40*dt;e.z+=ez/d*40*dt}
+  if(d<30){player.hp-=8*dt;if(player.hp<=0){player.hp=100;player.x=0;player.z=0;showToast('YOU RETURN TO THE FOREST');}}
+ });
+ if(toastTimer>0){
+  toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').style.display='none';
+ }
+ updateHUD();
 }
-
-/* ---------------- DRAW WORLD ---------------- */
-
-function draw(){
-  const w=innerWidth,h=innerHeight;
-  ctx.clearRect(0,0,w,h);
-
-  // Forest sky
-  const grad=ctx.createLinearGradient(0,0,0,h);
-  grad.addColorStop(0,"#111b12");
-  grad.addColorStop(.55,"#192519");
-  grad.addColorStop(1,"#050805");
-  ctx.fillStyle=grad;
-  ctx.fillRect(0,0,w,h);
-
-  // Fog layers
-  for(let i=0;i<5;i++){
-    const fog=ctx.createRadialGradient(w*.5,h*.4+i*40,10,w*.5,h*.4+i*40,w*.7);
-    fog.addColorStop(0,"rgba(130,150,115,0.035)");
-    fog.addColorStop(1,"rgba(10,15,9,0)");
-    ctx.fillStyle=fog;
-    ctx.fillRect(0,0,w,h);
-  }
-
-  // Ground texture
-  ctx.fillStyle="#10180f";
-  ctx.fillRect(0,h*.55,w,h*.45);
-
-  // Ground lines
-  for(let i=0;i<18;i++){
-    let y=h*.55+i*20;
-    ctx.strokeStyle="rgba(100,120,75,0.045)";
-    ctx.beginPath();
-    ctx.moveTo(0,y);
-    ctx.lineTo(w,y);
-    ctx.stroke();
-  }
-
-  // distant mountains
-  ctx.fillStyle="#111910";
-  ctx.beginPath();
-  ctx.moveTo(0,h*.55);
-  for(let x=0;x<=w;x+=70){
-    ctx.lineTo(x,h*.32+Math.sin(x*.02)*60);
-  }
-  ctx.lineTo(w,h);
-  ctx.lineTo(0,h);
-  ctx.fill();
-
-  // Trees
-  trees.forEach(tree=>{
-    let sx=w/2+(tree.x-camera.x);
-    let sy=h/2+(tree.y-camera.y);
-    if(sx<-150||sx>w+150||sy<-150||sy>h+150)return;
-    drawTree(sx,sy,tree.size);
-  });
-
-  // crystals
-  crystals.forEach(c=>{
-    if(c.got)return;
-    let sx=w/2+(c.x-camera.x);
-    let sy=h/2+(c.y-camera.y);
-    if(sx<-40||sx>w+40||sy<-40||sy>h+40)return;
-    let glow=8+Math.sin(c.glow)*5;
-    ctx.shadowBlur=glow;
-    ctx.shadowColor="#d3c16a";
-    ctx.fillStyle="#b5a15d";
-    ctx.beginPath();
-    ctx.moveTo(sx,sy-12);
-    ctx.lineTo(sx+9,sy);
-    ctx.lineTo(sx,sy+13);
-    ctx.lineTo(sx-9,sy);
-    ctx.closePath();
-    ctx.fill();
-    ctx.shadowBlur=0;
-  });
-
-  // Player
-  drawPlayer(w/2,h/2);
-
-  // Particle effects
-  particles.forEach(p=>{
-    ctx.globalAlpha=Math.max(0,p.life);
-    ctx.fillStyle=p.color;
-    ctx.beginPath();
-    ctx.arc(w/2+p.x,h/2+p.y,3,0,Math.PI*2);
-    ctx.fill();
-  });
-  ctx.globalAlpha=1;
-
-  // Vignette
-  const vg=ctx.createRadialGradient(w/2,h/2,h*.2,w/2,h/2,h*.8);
-  vg.addColorStop(0,"rgba(0,0,0,0)");
-  vg.addColorStop(1,"rgba(0,0,0,.5)");
-  ctx.fillStyle=vg;
-  ctx.fillRect(0,0,w,h);
+function loop(t){
+ const dt=Math.min((t-lastTime)/1000||0,.05);lastTime=t;
+ if(playing)drawWorld();
+ update(dt);
+ requestAnimationFrame(loop);
 }
+requestAnimationFrame(loop);
 
-function drawTree(x,y,s){
-  // trunk
-  ctx.fillStyle="#241d12";
-  ctx.fillRect(x-s*.07,y-s*.15,s*.14,s*.65);
-  // leaves
-  for(let i=0;i<3;i++){
-    ctx.fillStyle=["#172518","#1e2d1c","#293522"][i];
-    ctx.beginPath();
-    ctx.moveTo(x,y-s);
-    ctx.lineTo(x-s*.55,y-s*.2+i*s*.15);
-    ctx.lineTo(x+s*.55,y-s*.2+i*s*.15);
-    ctx.closePath();
-    ctx.fill();
-  }
-  ctx.fillStyle="#0d160d";
-  ctx.beginPath();
-  ctx.ellipse(x,y+s*.35,s*.4,s*.1,0,0,Math.PI*2);
-  ctx.fill();
-}
-
-function drawPlayer(x,y){
-  let walk=player.moving?Math.sin(performance.now()*.012)*5:0;
-  // shadow
-  ctx.fillStyle="#0008";
-  ctx.beginPath();
-  ctx.ellipse(x,y+24,18,7,0,0,Math.PI*2);
-  ctx.fill();
-
-  // legs
-  ctx.fillStyle="#4b4532";
-  ctx.fillRect(x-9,y+8+walk,8,16);
-  ctx.fillRect(x+2,y+8-walk,8,16);
-
-  // body
-  ctx.fillStyle=selectedHero==="knight"?"#827650":"#52656a";
-  ctx.fillRect(x-12,y-13,24,24);
-
-  // cloak
-  ctx.fillStyle=selectedHero==="knight"?"#66502a":"#24363a";
-  ctx.beginPath();
-  ctx.moveTo(x-12,y-8);
-  ctx.lineTo(x+12,y-8);
-  ctx.lineTo(x+17,y+13);
-  ctx.lineTo(x-17,y+13);
-  ctx.closePath();
-  ctx.fill();
-
-  // head
-  ctx.fillStyle="#b8a17a";
-  ctx.beginPath();
-  ctx.arc(x,y-20,9,0,Math.PI*2);
-  ctx.fill();
-
-  // helmet
-  ctx.fillStyle="#4b493d";
-  ctx.beginPath();
-  ctx.arc(x,y-21,10,Math.PI,Math.PI*2);
-  ctx.fill();
-  ctx.fillRect(x-8,y-21,16,4);
-
-  // facing
-  ctx.fillStyle="#dfc27b";
-  ctx.fillRect(x+player.dir*10-2,y-20,4,2);
-}
-
-/* ---------------- MOVEMENT ---------------- */
-
-const joystick=document.getElementById("joystick");
-const stick=document.getElementById("stick");
-let joyActive=false;
-
-function joyMove(e){
-  const r=joystick.getBoundingClientRect();
-  let cx=r.left+r.width/2;
-  let cy=r.top+r.height/2;
-  let dx=e.clientX-cx;
-  let dy=e.clientY-cy;
-  const max=r.width*.34;
-  let dist=Math.hypot(dx,dy);
-  if(dist>max){dx=dx/dist*max;dy=dy/dist*max;}
-  stick.style.left=`${r.width/2+dx}px`;
-  stick.style.top=`${r.height/2+dy}px`;
-  movement.x=dx/max;
-  movement.y=dy/max;
-}
-joystick.addEventListener("pointerdown",e=>{
-  joyActive=true;
-  joystick.setPointerCapture(e.pointerId);
-  joyMove(e);
-});
-joystick.addEventListener("pointermove",e=>{
-  if(joyActive)joyMove(e);
-});
-function resetJoy(){
-  joyActive=false;
-  movement={x:0,y:0};
-  stick.style.left="50%";
-  stick.style.top="50%";
-}
-joystick.addEventListener("pointerup",resetJoy);
-joystick.addEventListener("pointercancel",resetJoy);
-
-/* keyboard */
-addEventListener("keydown",e=>{
-  if(e.key==="ArrowUp"||e.key==="w")movement.y=-1;
-  if(e.key==="ArrowDown"||e.key==="s")movement.y=1;
-  if(e.key==="ArrowLeft"||e.key==="a")movement.x=-1;
-  if(e.key==="ArrowRight"||e.key==="d")movement.x=1;
-});
-addEventListener("keyup",e=>{
-  if(["ArrowUp","ArrowDown","w","s"].includes(e.key))movement.y=0;
-  if(["ArrowLeft","ArrowRight","a","d"].includes(e.key))movement.x=0;
-});
-
-/* ---------------- ACTIONS ---------------- */
-
-function jump(){
-  for(let i=0;i<12;i++){
-    particles.push({
-      x:Math.random()*50-25,
-      y:20,
-      vx:Math.random()*60-30,
-      vy:-Math.random()*80,
-      life:.7,
-      color:"#c6a867"
-    });
-  }
-  toast("✦");
-}
-
-function dash(){
-  player.x+=player.dir*90;
-  for(let i=0;i<10;i++){
-    particles.push({
-      x:Math.random()*40-20,
-      y:Math.random()*30-15,
-      vx:-player.dir*60,
-      vy:Math.random()*30-15,
-      life:.5,
-      color:"#b8a36b"
-    });
-  }
-}
-
-function collect(){
-  let nearest=null,dist=9999;
-  crystals.forEach(c=>{
-    if(c.got)return;
-    let d=Math.hypot(c.x-player.x,c.y-player.y);
-    if(d<dist){dist=d;nearest=c;}
-  });
-  if(nearest&&dist<100){
-    nearest.got=true;
-    save.crystals++;
-    crystalCollected++;
-    save.coins+=10;
-    gainXP(20);
-    for(let i=0;i<15;i++){
-      particles.push({
-        x:Math.random()*40-20,
-        y:Math.random()*40-20,
-        vx:Math.random()*100-50,
-        vy:Math.random()*100-50,
-        life:1,
-        color:"#e4c36e"
-      });
-    }
-    toast("✨ Kristall topildi! +20 XP");
-    updateQuest();
-    persist();
-    updateHUD();
-  }else{
-    toast("Kristallga yaqinroq bor!");
-  }
-}
-
-function interact(){
-  toast("Forgotten Forest — sirli hudud. Kristallarni izla!");
-}
-
-/* ---------------- XP / QUEST ---------------- */
-
-function gainXP(amount){
-  save.xp+=amount;
-  while(save.xp>=save.level*100){
-    save.xp-=save.level*100;
-    save.level++;
-    toast("LEVEL UP! LV "+save.level);
-  }
-  persist();
-}
-
-function updateQuest(){
-  document.getElementById("questProgress").textContent=
-    "Kristallar: "+Math.min(crystalCollected,5)+"/5";
-  if(crystalCollected>=5){
-    document.getElementById("questText").textContent="Quest bajarildi! +100 XP";
-    if(!save.questDone){
-      save.questDone=true;
-      gainXP(100);
-      save.coins+=50;
-      toast("QUEST COMPLETE! +100 XP +50 COINS");
-    }
-  }
-}
-
-function updateHUD(){
-  document.getElementById("hudName").textContent=
-    (selectedHero==="knight"?"KNIGHT":"WARRIOR")+" · LV "+String(save.level).padStart(2,"0");
-  document.getElementById("xpText").textContent=save.xp;
-  document.getElementById("xpTarget").textContent=save.level*100;
-  document.getElementById("coins").textContent=save.coins;
-  document.getElementById("mapCoins").textContent=save.coins;
-}
-
-/* ---------------- MAP OVERLAY ---------------- */
-
-function showMap(){
-  renderMap();
-  document.getElementById("game-map").style.display="block";
-}
-function closeMap(){
-  document.getElementById("game-map").style.display="none";
-}
-function openBag(){
-  toast("🎒 Kristallar: "+save.crystals+"  |  🪙 Coins: "+save.coins);
-}
-
-/* ---------------- TOAST ---------------- */
-
-function toast(text){
-  const m=document.getElementById("message");
-  m.innerHTML=text;
-  m.style.display="block";
-  clearTimeout(messageTimer);
-  messageTimer=setTimeout(()=>m.style.display="none",2200);
-}
-
-/* ---------------- MUSIC ---------------- */
-
-let audioCtx=null;
-let musicTimer=null;
-let musicOn=save.music!==false;
-let volume=.3;
-let musicStep=0;
-
-function musicStart(){
-  if(!musicOn)return;
-  if(!audioCtx){
-    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  }
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  if(musicTimer)return;
-
-  // Original synthesized fantasy ambient music
-  const notes=[110,146.83,164.81,220,164.81,146.83,123.47,146.83];
-  musicTimer=setInterval(()=>{
-    if(!musicOn||!audioCtx)return;
-    const freq=notes[musicStep%notes.length];
-    musicStep++;
-    const osc=audioCtx.createOscillator();
-    const gain=audioCtx.createGain();
-    const filter=audioCtx.createBiquadFilter();
-    osc.type="sine";
-    osc.frequency.value=freq;
-    filter.type="lowpass";
-    filter.frequency.value=600;
-    gain.gain.setValueAtTime(0,audioCtx.currentTime);
-    gain.gain.linearRampToValueAtTime(volume*.13,audioCtx.currentTime+.4);
-    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+3);
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime+3);
-  },2100);
-}
-
-function toggleMusic(){
-  musicOn=!musicOn;
-  save.music=musicOn;
-  persist();
-  if(musicOn){
-    musicStart();
-    document.getElementById("musicBtn").textContent="♫ MUSIC ON";
-  }else{
-    clearInterval(musicTimer);
-    musicTimer=null;
-    document.getElementById("musicBtn").textContent="♫ MUSIC OFF";
-  }
-}
-
-/* ---------------- SETTINGS ---------------- */
-
-let settingsReturn="menu";
-
-function showSettings(){
-  settingsReturn=document.querySelector(".screen.active").id;
-  screen("settings");
-}
-function closeSettings(){
-  screen(settingsReturn||"menu");
-}
-document.getElementById("musicVolume").addEventListener("input",e=>{
-  volume=e.target.value/100;
-  document.getElementById("musicLabel").textContent=e.target.value+"%";
-});
-
-/* ---------------- BOOT ---------------- */
-
-renderMap();
-updateHUD();
-
+document.getElementById('mapBtn').onclick=worldMap;
+document.getElementById('settingsBtn').onclick=settings;
+document.getElementById('bagBtn').onclick=inventory;
+window.addEventListener('beforeunload',save);
+setInterval(save,5000);
 </script>
 </body>
 </html>
