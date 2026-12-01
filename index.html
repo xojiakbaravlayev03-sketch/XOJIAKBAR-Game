@@ -1,1 +1,369 @@
-.
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DARK REALM: KINGDOMS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0a;color:#e7d3a1;font-family:Georgia,serif;overflow:hidden;touch-action:none}
+canvas{width:100vw;height:100dvh;display:block}
+button{font-family:Georgia,serif;color:#e9d29b;background:linear-gradient(145deg,#342a18,#15120d);border:1px solid #806b43;border-radius:12px;font-weight:bold}
+button:active{transform:scale(.96)}
+#hud{position:fixed;top:8px;left:8px;right:8px;display:flex;gap:6px;align-items:flex-start;pointer-events:none}
+#profile{background:#071008e8;border:1px solid #65532f;border-radius:12px;padding:9px;width:200px}
+#name{font-size:17px;letter-spacing:1px}
+.small{font-size:11px;margin-top:5px}
+.bar{height:7px;border-radius:9px;background:#30251b;margin-top:3px;overflow:hidden}
+.fill{height:100%;width:100%}
+#hp{background:#9d3e35}
+#xpbar{background:#c9a957}
+#resourceBar{display:flex;gap:4px;flex:1;flex-wrap:wrap;justify-content:flex-end}
+.res{background:#08120be8;border:1px solid #66532f;border-radius:9px;padding:8px 7px;font-size:12px;white-space:nowrap}
+.topbtn{width:44px;height:44px;font-size:18px;pointer-events:auto}
+#controls{position:fixed;bottom:14px;left:12px;right:12px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:auto}
+#joy{width:128px;height:128px;border-radius:50%;border:2px solid #8c7142;background:#211a10bd;position:relative;touch-action:none}
+#knob{width:48px;height:48px;position:absolute;top:38px;left:38px;border-radius:50%;background:radial-gradient(#c0a26a,#634722);border:2px solid #d2b576}
+#actions{display:grid;grid-template-columns:repeat(2,58px);gap:8px}
+.act{height:58px;width:58px;border-radius:50%;font-size:20px}
+#brand{position:fixed;bottom:2px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:4px;color:#76633c;pointer-events:none}
+#overlay{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at center,#18231a,#030604 78%);display:flex;align-items:center;justify-content:center;padding:20px}
+#menu{width:min(480px,100%);text-align:center}
+#menu .logo{font-size:10px;letter-spacing:6px;color:#897448}
+#menu h1{font-size:clamp(42px,12vw,66px);letter-spacing:5px;color:#d6b66f;text-shadow:0 0 25px #8d6b30;margin:28px 0 4px}
+#menu h2{font-size:15px;letter-spacing:6px;color:#8b7954;font-weight:normal}
+#menu p{line-height:1.7;color:#9f9377;font-size:14px}
+.menuBtn{width:100%;padding:17px;margin-top:12px;font-size:15px;letter-spacing:2px}
+#panel{position:fixed;z-index:7;inset:0;background:#050805ec;display:none;overflow:auto;padding:24px 18px 35px}
+#panelContent{max-width:600px;margin:auto}
+#panel h2{text-align:center;letter-spacing:4px;color:#d5b774}
+.card{border:1px solid #58472b;background:#0d130e;border-radius:14px;padding:15px;margin:10px 0}
+.card h3{margin:0 0 8px}
+.card p{color:#a99b7d;font-size:13px}
+.card button{padding:12px;width:100%;margin-top:7px}
+#toast{position:fixed;z-index:12;top:42%;left:50%;transform:translate(-50%,-50%);padding:13px 20px;border:1px solid #a2864e;border-radius:12px;background:#13170f;display:none;text-align:center;min-width:160px}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" style="display:none">
+<div id="profile">
+<div id="name">LORD · LV <span id="lvl">1</span></div>
+<div class="small">HP <span id="hpv">100</span>/100</div>
+<div class="bar"><div id="hp" class="fill"></div></div>
+<div class="small">XP <span id="xpv">0</span></div>
+<div class="bar"><div id="xpbar" class="fill"></div></div>
+</div>
+<div id="resourceBar">
+<div class="res">🪵 <span id="wood">100</span></div>
+<div class="res">🪨 <span id="stone">80</span></div>
+<div class="res">🪙 <span id="gold">100</span></div>
+<div class="res">⚔️ <span id="army">5</span></div>
+<button class="topbtn" onclick="openPanel('map')">🌍</button>
+<button class="topbtn" onclick="openPanel('build')">🏗</button>
+<button class="topbtn" onclick="openPanel('menu')">Ⅱ</button>
+</div>
+</div>
+
+<div id="controls" style="display:none">
+<div id="joy"><div id="knob"></div></div>
+<div id="actions">
+<button class="act" onclick="attack()">⚔️</button>
+<button class="act" onclick="heavyAttack()">🪓</button>
+<button class="act" onclick="gather()">🪵</button>
+<button class="act" onclick="callArmy()">🛡️</button>
+</div>
+</div>
+<div id="brand" style="display:none">XOJIAKBAR STUDIOS</div>
+
+<div id="overlay">
+<div id="menu">
+<div class="logo">XOJIAKBAR STUDIOS</div>
+<h1>DARK REALM</h1>
+<h2>KINGDOMS</h2>
+<p>A forgotten kingdom rises.<br>Build your realm. Gather your warriors.<br>Claim the ancient lands.</p>
+<button class="menuBtn" onclick="newGame()">⚔ BEGIN YOUR KINGDOM</button>
+<button class="menuBtn" onclick="continueGame()">CONTINUE</button>
+<button class="menuBtn" onclick="openPanel('about')">ABOUT THE REALM</button>
+</div>
+</div>
+
+<div id="panel"><div id="panelContent"></div></div>
+<div id="toast"></div>
+
+<script>
+const canvas=document.getElementById('game'),c=canvas.getContext('2d');
+let W,H,dpr,game=false,pause=false;
+function resize(){
+ W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=W*dpr;canvas.height=H*dpr;
+ c.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize',resize);resize();
+
+const fresh=()=>({
+ x:0,y:0,hp:100,xp:0,level:1,wood:100,stone:80,gold:100,army:5,
+ buildings:[],kills:0,region:0
+});
+let p=fresh();
+try{const v=localStorage.getItem('darkkingdomsave');if(v)p=JSON.parse(v)}catch(e){}
+let trees=[],ores=[],enemies=[],animals=[],fx=[];
+let joystick={x:0,y:0,active:false},knob=document.getElementById('knob');
+let time=0,last=0,hitTimer=0,heavyTimer=0,toastTimer=0;
+const regions=['Forgotten Forest','Ancient Ruins','Frozen North','Kingdom Valley','Shadow Fortress'];
+function save(){try{localStorage.setItem('darkkingdomsave',JSON.stringify(p))}catch(e){}}
+function say(s){
+ const t=document.getElementById('toast');t.textContent=s;t.style.display='block';toastTimer=2;
+}
+function newGame(){
+ p=fresh();game=true;pause=false;createWorld();
+ document.getElementById('overlay').style.display='none';
+ document.getElementById('hud').style.display='flex';
+ document.getElementById('controls').style.display='flex';
+ document.getElementById('brand').style.display='block';
+ updateHUD();save();say('WELCOME, LORD');
+}
+function continueGame(){
+ game=true;pause=false;createWorld();
+ document.getElementById('overlay').style.display='none';
+ document.getElementById('hud').style.display='flex';
+ document.getElementById('controls').style.display='flex';
+ document.getElementById('brand').style.display='block';
+ updateHUD();say('KINGDOM RESTORED');
+}
+function createWorld(){
+ trees=[];ores=[];enemies=[];animals=[];
+ for(let i=0;i<170;i++)trees.push({x:Math.random()*2600-1300,y:Math.random()*2600-1300,size:25+Math.random()*25});
+ for(let i=0;i<55;i++)ores.push({x:Math.random()*1800-900,y:Math.random()*1800-900,type:Math.random()<.65?'stone':'gold',alive:true});
+ for(let i=0;i<18;i++)enemies.push({x:Math.random()*900-450,y:Math.random()*900-450,hp:3,alive:true,type:Math.random()<.5?'raider':'wolf'});
+ for(let i=0;i<20;i++)animals.push({x:Math.random()*1400-700,y:Math.random()*1400-700});
+}
+function iso(x,y){
+ return {x:W/2+(x-p.x)*.82-(y-p.y)*.82,y:H*.48+(x-p.x)*.42+(y-p.y)*.42};
+}
+function tile(x,y,color){
+ const a=iso(x,y),s=35;
+ c.beginPath();c.moveTo(a.x,a.y);c.lineTo(a.x+s,a.y+s*.48);c.lineTo(a.x,a.y+s);c.lineTo(a.x-s,a.y+s*.48);c.closePath();
+ c.fillStyle=color;c.fill();
+}
+function drawGround(){
+ c.fillStyle='#0d1a10';c.fillRect(0,0,W,H);
+ // floor tiles
+ for(let x=-1200;x<=1200;x+=80)for(let y=-1200;y<=1200;y+=80){
+  let color=((Math.floor(x/80)+Math.floor(y/80))%2)?'#132519':'#172c1c';
+  tile(x,y,color);
+ }
+ // forest trees
+ trees.forEach(t=>{
+  let a=iso(t.x,t.y);if(a.x<-90||a.x>W+90||a.y<-130||a.y>H+130)return;
+  c.fillStyle='#382719';c.fillRect(a.x-5,a.y-3,10,25);
+  for(let j=0;j<3;j++){
+   c.beginPath();c.moveTo(a.x,a.y-t.size*(1.4-j*.35));
+   c.lineTo(a.x-t.size*(.85-j*.1),a.y+t.size*.2);
+   c.lineTo(a.x+t.size*(.85-j*.1),a.y+t.size*.2);c.closePath();
+   c.fillStyle=['#1d4228','#24502d','#285832'][j];c.fill();
+  }
+ });
+}
+function drawBuildings(){
+ let list=[
+ {x:0,y:0,name:'🏰',s:40},
+ {x:130,y:50,name:'⚒',s:26},
+ {x:-130,y:50,name:'🏠',s:25},
+ {x:0,y:140,name:'🏠',s:25},
+ ];
+ p.buildings.forEach((b,i)=>list.push({x:b.x,y:b.y,name:b.icon,s:27}));
+ list.forEach(b=>{
+  let a=iso(b.x,b.y);
+  c.fillStyle='#0006';c.beginPath();c.ellipse(a.x,a.y+12,b.s,10,0,0,Math.PI*2);c.fill();
+  c.font=`${b.s*1.5}px serif`;c.textAlign='center';c.fillText(b.name,a.x,a.y);
+ });
+}
+function drawResources(){
+ ores.forEach(o=>{
+ if(!o.alive)return;
+ let a=iso(o.x,o.y);if(a.x<-20||a.x>W+20||a.y<-20||a.y>H+20)return;
+ c.fillStyle=o.type==='gold'?'#d3b45e':'#777b73';
+ c.beginPath();c.moveTo(a.x,a.y-9);c.lineTo(a.x+9,a.y);c.lineTo(a.x,a.y+8);c.lineTo(a.x-8,a.y);c.closePath();c.fill();
+ });
+ animals.forEach(a=>{
+ let pos=iso(a.x,a.y);c.font='18px serif';c.fillText('🦌',pos.x,pos.y);
+ });
+}
+function drawEnemy(e){
+ if(!e.alive)return;
+ let a=iso(e.x,e.y);if(a.x<-40||a.x>W+40||a.y<-40||a.y>H+40)return;
+ c.fillStyle='#0007';c.beginPath();c.ellipse(a.x,a.y+13,15,7,0,0,Math.PI*2);c.fill();
+ c.font='24px serif';c.textAlign='center';c.fillText(e.type==='wolf'?'🐺':'🪓',a.x,a.y+8);
+ c.fillStyle='#63231d';c.fillRect(a.x-13,a.y-25,26,4);
+ c.fillStyle='#c33';c.fillRect(a.x-13,a.y-25,26*e.hp/3,4);
+}
+function drawHero(){
+ let a=iso(p.x,p.y);
+ c.fillStyle='#0007';c.beginPath();c.ellipse(a.x,a.y+16,18,8,0,0,Math.PI*2);c.fill();
+ c.font='30px serif';c.textAlign='center';c.fillText('🛡️',a.x,a.y+5);
+ c.font='18px serif';c.fillText('⚔️',a.x+17,a.y-6);
+ if(hitTimer>0){c.strokeStyle='#dfc171';c.lineWidth=3;c.beginPath();c.arc(a.x,a.y,43,0,Math.PI*2);c.stroke()}
+}
+function drawArmy(){
+ for(let i=0;i<p.army;i++){
+  const ang=i/Math.max(p.army,1)*Math.PI*2;
+  let a=iso(p.x+Math.cos(ang)*60,p.y+Math.sin(ang)*60);
+  c.font='20px serif';c.fillText('🗡️',a.x,a.y);
+ }
+}
+function drawEffects(){
+ fx.forEach(f=>{
+  const a=iso(f.x,f.y);c.globalAlpha=f.life;
+  c.font='16px serif';c.fillText(f.text,a.x,a.y-f.life*25);
+  c.globalAlpha=1;
+ });
+}
+function drawFog(){
+ const gr=c.createRadialGradient(W/2,H/2,80,W/2,H/2,Math.max(W,H)*.7);
+ gr.addColorStop(0,'transparent');gr.addColorStop(1,'rgba(0,0,0,.55)');
+ c.fillStyle=gr;c.fillRect(0,0,W,H);
+}
+function render(){
+ drawGround();drawResources();drawBuildings();enemies.forEach(drawEnemy);drawArmy();drawHero();drawEffects();drawFog();
+}
+function update(dt){
+ if(!game||pause)return;
+ let x=joystick.x,y=joystick.y;
+ if(keys.w||keys.arrowup)y-=1;if(keys.s||keys.arrowdown)y+=1;
+ if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;
+ let l=Math.hypot(x,y);if(l>1){x/=l;y/=l}
+ p.x+=x*150*dt;p.y+=y*150*dt;
+ if(hitTimer>0)hitTimer-=dt;if(heavyTimer>0)heavyTimer-=dt;
+ // Enemy movement
+ enemies.forEach(e=>{
+  if(!e.alive)return;
+  const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy);
+  if(d<350&&d>40){e.x+=dx/d*38*dt;e.y+=dy/d*38*dt}
+  if(d<35){p.hp-=5*dt}
+ });
+ if(p.hp<=0){p.hp=100;p.x=0;p.y=0;say('RETURNED TO YOUR KINGDOM')}
+ fx.forEach(f=>f.life-=dt);fx=fx.filter(f=>f.life>0);
+ updateHUD();save();
+}
+function updateHUD(){
+ document.getElementById('lvl').textContent=p.level;
+ document.getElementById('hpv').textContent=Math.max(0,Math.ceil(p.hp));
+ document.getElementById('hp').style.width=Math.max(0,p.hp)+'%';
+ document.getElementById('xpv').textContent=p.xp;
+ document.getElementById('xpbar').style.width=(p.xp/(p.level*100)*100)+'%';
+ ['wood','stone','gold','army'].forEach(k=>document.getElementById(k).textContent=p[k]);
+}
+function levelUp(){
+ while(p.xp>=p.level*100){p.xp-=p.level*100;p.level++;p.hp=100;say('LEVEL UP · '+p.level)}
+}
+function attack(){
+ if(!game||pause)return;hitTimer=.25;
+ let count=0;
+ enemies.forEach(e=>{
+  if(!e.alive||Math.hypot(e.x-p.x,e.y-p.y)>105)return;
+  e.hp--;count++;
+  if(e.hp<=0){e.alive=false;p.gold+=15;p.xp+=30;p.kills++;fx.push({x:e.x,y:e.y,text:'+30 XP',life:1})}
+ });
+ if(count)say('SWORD STRIKE');else say('NO ENEMY IN RANGE');
+ levelUp();save();
+}
+function heavyAttack(){
+ if(!game||pause)return;if(p.gold<5){say('NEED 5 GOLD');return}
+ p.gold-=5;heavyTimer=.5;let count=0;
+ enemies.forEach(e=>{
+  if(e.alive&&Math.hypot(e.x-p.x,e.y-p.y)<150){e.hp-=2;count++;if(e.hp<=0){e.alive=false;p.xp+=30;p.gold+=15;p.kills++}}
+ });
+ say(count?'HEAVY ATTACK!':'AXE SWING');levelUp();save();
+}
+function gather(){
+ if(!game||pause)return;
+ let closest=null,dist=999;
+ ores.forEach(o=>{if(!o.alive)return;let d=Math.hypot(o.x-p.x,o.y-p.y);if(d<dist){dist=d;closest=o}});
+ if(closest&&dist<90){
+  closest.alive=false;
+  if(closest.type==='gold')p.gold+=20;else p.stone+=15;
+  p.xp+=10;fx.push({x:closest.x,y:closest.y,text:'+RESOURCE',life:1});
+  say(closest.type==='gold'?'+20 GOLD':'+15 STONE');
+  levelUp();
+ }else say('MOVE NEAR A RESOURCE');
+ save();
+}
+function callArmy(){say('YOUR WARRIORS FOLLOW YOU');}
+const keys={};
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){attack();e.preventDefault()}});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+
+// mobile joystick
+const joy=document.getElementById('joy');
+function moveJoy(e){
+ const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy,max=42,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ joystick.x=dx/max;joystick.y=dy/max;
+ knob.style.transform=`translate(${dx}px,${dy}px)`;
+}
+joy.onpointerdown=e=>{joystick.active=true;joy.setPointerCapture(e.pointerId);moveJoy(e)};
+joy.onpointermove=e=>{if(joystick.active)moveJoy(e)};
+function resetJoy(){joystick.active=false;joystick.x=joystick.y=0;knob.style.transform=''}
+joy.onpointerup=resetJoy;joy.onpointercancel=resetJoy;
+
+// panels
+function openPanel(type){
+ pause=true;
+ const panel=document.getElementById('panel'),content=document.getElementById('panelContent');
+ panel.style.display='block';
+ if(type==='map'){
+ content.innerHTML=`<h2>WORLD MAP</h2>
+ ${regions.map((r,i)=>`<div class="card"><h3>${['🌲','🏚️','🏔️','🏰','☠️'][i]} ${r}</h3><p>${i===0?'Starting territory':`Requires Level ${i*3}`}</p><button onclick="travel(${i})">${i===0?'ENTER REGION':'EXPLORE'}</button></div>`).join('')}
+ <button class="menuBtn" onclick="closePanel()">BACK</button>`;
+ }else if(type==='build'){
+ content.innerHTML=`<h2>BUILD KINGDOM</h2>
+ <div class="card"><h3>🏠 House</h3><p>Wood 30 · Gold 10</p><button onclick="build('house')">BUILD</button></div>
+ <div class="card"><h3>🪓 Lumber Camp</h3><p>Wood 50 · Stone 15</p><button onclick="build('lumber')">BUILD</button></div>
+ <div class="card"><h3>⛏️ Quarry</h3><p>Wood 40 · Gold 20</p><button onclick="build('quarry')">BUILD</button></div>
+ <div class="card"><h3>⚔️ Barracks</h3><p>Wood 80 · Stone 50 · Gold 50</p><button onclick="build('barracks')">BUILD</button></div>
+ <button class="menuBtn" onclick="closePanel()">BACK</button>`;
+ }else{
+ content.innerHTML=`<h2>REALM PAUSED</h2>
+ <div class="card"><h3>Lord · Level ${p.level}</h3><p>XP ${p.xp} · Warriors ${p.army}<br>Wood ${p.wood} · Stone ${p.stone} · Gold ${p.gold}<br>Defeated enemies: ${p.kills}</p>
+ <button onclick="closePanel()">CONTINUE</button>
+ <button onclick="openPanel('build')">BUILD</button>
+ <button onclick="openPanel('map')">WORLD MAP</button>
+ <button onclick="recruit()">RECRUIT WARRIOR (30 GOLD)</button></div>`;
+ }
+}
+function closePanel(){document.getElementById('panel').style.display='none';pause=false}
+function travel(i){
+ if(i>0&&p.level<i*3){say('LEVEL '+i*3+' REQUIRED');return}
+ p.region=i;p.x=0;p.y=0;createWorld();closePanel();say('ENTERING '+regions[i].toUpperCase());save();
+}
+function build(type){
+ const costs={
+ house:{wood:30,gold:10,stone:0,icon:'🏠'},
+ lumber:{wood:50,gold:0,stone:15,icon:'🪓'},
+ quarry:{wood:40,gold:20,stone:0,icon:'⛏️'},
+ barracks:{wood:80,gold:50,stone:50,icon:'⚔️'}
+ };
+ const b=costs[type];
+ if(p.wood<b.wood||p.gold<b.gold||p.stone<b.stone){say('NOT ENOUGH RESOURCES');return}
+ p.wood-=b.wood;p.gold-=b.gold;p.stone-=b.stone;
+ p.buildings.push({x:Math.random()*220-110,y:Math.random()*220-110,icon:b.icon,type});
+ say('BUILDING CONSTRUCTED');updateHUD();save();
+}
+function recruit(){
+ if(p.gold<30){say('NEED 30 GOLD');return}
+ p.gold-=30;p.army++;say('WARRIOR RECRUITED');updateHUD();save();
+}
+function loop(t){
+ let dt=Math.min((t-last)/1000||0,.04);last=t;time=t/1000;
+ if(game)render();update(dt);
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').style.display='none'}
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
