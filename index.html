@@ -3,280 +3,407 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>DARK REALM | Kingdom</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DARK REALM - Ancient War</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#081009;color:#e1c887;font-family:Georgia,serif}
-button{cursor:pointer;color:#e5cb8c;background:linear-gradient(140deg,#302416,#100e09);border:1px solid #846a3d;border-radius:12px;padding:12px;font-weight:bold}
-button:active{transform:scale(.97)}
-header{padding:15px;background:#090d08;border-bottom:1px solid #554326}
-.logo{letter-spacing:4px;font-size:22px}
-.sub{font-size:10px;color:#877449;letter-spacing:4px;margin-top:5px}
-.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:13px}
-.resource{background:#14170f;border:1px solid #42351e;padding:8px 3px;border-radius:9px;text-align:center;font-size:12px}
-.resource b{display:block;color:#e8cf91;margin-top:5px}
-main{max-width:600px;margin:auto;padding:12px}
-.info{border:1px solid #5d4928;background:#10140d;padding:12px;border-radius:13px;margin-bottom:12px}
-.info h3{margin:0 0 6px}
-.info p{font-size:12px;color:#aaa083;margin:4px 0}
-#world{
- position:relative;display:grid;grid-template-columns:repeat(9,1fr);
- gap:3px;padding:5px;background:#08120a;border:1px solid #6a5530;
- border-radius:12px;overflow:hidden;touch-action:manipulation
+body{margin:0;background:#10150e;color:#e6c986;font-family:Georgia,serif;overflow:hidden;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh}
+button{
+ background:linear-gradient(145deg,#44341c,#17130d);
+ color:#e8cf91;border:1px solid #927446;border-radius:12px;
+ font-family:Georgia,serif;font-weight:bold;cursor:pointer;
 }
-.tile{
- aspect-ratio:1/1;border:1px solid #1d3520;border-radius:4px;
- background:linear-gradient(145deg,#17341b,#0b2011);
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;position:relative;font-size:24px
-}
-.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 50%,#0002)}
-.tile.empty{background:linear-gradient(145deg,#1c3a20,#102817)}
-.tile.built{background:linear-gradient(145deg,#493b24,#1c2415);border-color:#80663c}
-.tile .lv{position:absolute;bottom:1px;right:2px;font-size:8px;color:#e4ca85}
-.tile .name{font-size:7px;color:#d6c28c;text-align:center}
-#selectedInfo{margin:10px 0;min-height:65px}
-#buildMenu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.build{min-height:84px;font-size:12px;padding:7px}
-.build span{display:block;font-size:22px;margin-bottom:5px}
-.build small{display:block;color:#9e8a60;font-size:9px;margin-top:4px}
-.section{font-size:13px;letter-spacing:3px;margin:18px 0 9px}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.actions button{padding:15px}
-#log{background:#0b100a;border:1px solid #352a19;border-radius:10px;padding:10px;height:95px;overflow:auto;font-size:11px;color:#a69a78;line-height:1.7}
-footer{text-align:center;font-size:10px;letter-spacing:4px;color:#5e5135;padding:22px}
-#overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal{width:100%;max-width:400px;background:#10140d;border:1px solid #887044;border-radius:18px;padding:20px}
-.modal h2{letter-spacing:4px}
-.modal button{width:100%;margin-top:10px}
-@media(min-width:500px){main{padding:18px}.tile{font-size:30px}}
+button:active{transform:scale(.94)}
+#hud{position:fixed;top:8px;left:8px;width:205px;padding:10px;
+ background:#071008e9;border:1px solid #6e5730;border-radius:12px;z-index:2}
+#title{font-size:17px;letter-spacing:2px}
+.stat{font-size:11px;margin-top:6px}
+.bar{height:8px;background:#29251c;margin-top:3px;border-radius:5px;overflow:hidden}
+.fill{height:100%;width:100%}
+#hp{background:#9f3530}
+#energy{background:#397c9b}
+#resources{font-size:11px;line-height:1.8;margin-top:8px}
+#top{position:fixed;top:8px;right:8px;display:flex;gap:5px;z-index:3}
+#top button{width:46px;height:46px;font-size:20px}
+#controls{position:fixed;bottom:15px;left:0;right:0;display:flex;
+ justify-content:space-between;align-items:flex-end;padding:0 15px;z-index:3}
+#joystick{width:130px;height:130px;border:2px solid #917746;background:#19150da6;border-radius:50%;position:relative}
+#knob{position:absolute;width:54px;height:54px;left:36px;top:36px;border-radius:50%;
+ background:radial-gradient(#b99b5e,#594321);border:2px solid #d1ad67}
+#buttons{display:grid;grid-template-columns:repeat(2,65px);gap:9px}
+.action{width:65px;height:65px;border-radius:50%;font-size:22px}
+#overlay{position:fixed;inset:0;background:#020603ed;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+#menu{width:min(500px,95vw);text-align:center}
+#menu h1{font-size:50px;letter-spacing:8px;color:#d8b96e;text-shadow:0 0 25px #94753c}
+#menu p{color:#93815b;letter-spacing:3px;font-size:11px}
+#menu .story{font-size:16px;letter-spacing:0;line-height:1.7;color:#b4a78b}
+#menu button{width:100%;padding:19px;margin-top:12px;font-size:17px}
+#notice{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%);
+ background:#15170e;border:1px solid #a78a4d;border-radius:12px;padding:15px 22px;
+ z-index:6;display:none;text-align:center}
+#mapPanel{position:fixed;inset:0;background:#050805ed;z-index:8;display:none;padding:25px;overflow:auto}
+#mapPanel h2{text-align:center;letter-spacing:5px}
+#mapPanel button{padding:15px;width:100%;margin-top:10px}
+#bottomInfo{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);
+ color:#806c43;font-size:9px;letter-spacing:3px;pointer-events:none}
 </style>
 </head>
 <body>
+<canvas id="c"></canvas>
 
-<header>
-<div class="logo">✦ DARK REALM</div>
-<div class="sub">KINGDOM STRATEGY · XOJIAKBAR STUDIOS</div>
-<div class="resources">
- <div class="resource">🪵 WOOD<b id="wood">0</b></div>
- <div class="resource">🪨 STONE<b id="stone">0</b></div>
- <div class="resource">🌾 FOOD<b id="food">0</b></div>
- <div class="resource">🪙 GOLD<b id="gold">0</b></div>
-</div>
-</header>
-
-<main>
-<div class="info">
-<h3 id="kingTitle">🏰 SHADOW KINGDOM · LV 1</h3>
-<p id="kingInfo">Qirolligingizni rivojlantiring, binolar quring va yangi hududlarni oching.</p>
-<p>🏰 Castle: <span id="castleLevel">LV 1</span> | 👷 Builders: 1</p>
+<div id="hud" style="display:none">
+ <div id="title">WARRIOR · LV <span id="level">1</span></div>
+ <div class="stat">HEALTH <span id="hptext">100</span></div>
+ <div class="bar"><div class="fill" id="hp"></div></div>
+ <div class="stat">ENERGY <span id="etext">100</span></div>
+ <div class="bar"><div class="fill" id="energy"></div></div>
+ <div id="resources">
+ ⚔️ Warriors: <span id="soldiers">0</span><br>
+ 🪵 Wood: <span id="wood">0</span> &nbsp; 🪙 Gold: <span id="gold">0</span><br>
+ ✦ Crystals: <span id="crystal">0</span><br>
+ XP: <span id="xp">0</span>
+ </div>
 </div>
 
-<div class="section">KINGDOM TERRITORY</div>
-<div id="world"></div>
-
-<div class="info" id="selectedInfo">
-<h3>BUILDING</h3>
-<p>Bo‘sh maydonni tanlang, so‘ng qurilish uchun bino tanlang.</p>
+<div id="top" style="display:none">
+<button onclick="openMap()">🌍</button>
+<button onclick="openCamp()">🏰</button>
+<button onclick="pauseGame()">Ⅱ</button>
 </div>
 
-<div class="section">BUILD</div>
-<div id="buildMenu">
-<button class="build" data-type="lumber"><span>🪵</span>LUMBER CAMP<small>Wood ishlab chiqarish</small></button>
-<button class="build" data-type="farm"><span>🌾</span>FARM<small>Food ishlab chiqarish</small></button>
-<button class="build" data-type="quarry"><span>⛏️</span>QUARRY<small>Stone ishlab chiqarish</small></button>
-<button class="build" data-type="gold"><span>🪙</span>GOLD MINE<small>Gold ishlab chiqarish</small></button>
-<button class="build" data-type="barracks"><span>⚔️</span>BARRACKS<small>Warriors tayyorlash</small></button>
-<button class="build" data-type="tower"><span>🛡️</span>GUARD TOWER<small>Kingdom himoyasi</small></button>
+<div id="controls" style="display:none">
+<div id="joystick"><div id="knob"></div></div>
+<div id="buttons">
+<button class="action" id="attack">⚔</button>
+<button class="action" id="heavy">🪓</button>
+<button class="action" id="roll">➤</button>
+<button class="action" id="call">🛡</button>
+</div>
+</div>
+<div id="bottomInfo" style="display:none">XOJIAKBAR STUDIOS</div>
+<div id="notice"></div>
+
+<div id="overlay">
+<div id="menu">
+<p>XOJIAKBAR STUDIOS</p>
+<h1>DARK REALM</h1>
+<p>ANCIENT WAR</p>
+<div class="story">The old kingdoms have fallen.<br>
+The warriors rise from the mist.<br>
+Your legend begins.</div>
+<button onclick="start()">⚔ ENTER THE BATTLE</button>
+<button onclick="resumeSaved()">CONTINUE JOURNEY</button>
+</div>
 </div>
 
-<div class="section">KINGDOM MANAGEMENT</div>
-<div class="actions">
-<button id="upgrade">⬆ UPGRADE SELECTED</button>
-<button id="recruit">⚔ RECRUIT WARRIOR</button>
-<button id="claim">🎁 DAILY REWARD</button>
-<button id="saveBtn">💾 SAVE KINGDOM</button>
+<div id="mapPanel">
+<h2>WORLD OF DARK REALM</h2>
+<button onclick="travel(0)">🌲 FORGOTTEN FOREST — START</button>
+<button onclick="travel(1)">🏚 ANCIENT RUINS — LV 3</button>
+<button onclick="travel(2)">🏔 DARK MOUNTAINS — LV 5</button>
+<button onclick="travel(3)">🏰 KING'S LAND — LV 8</button>
+<button onclick="travel(4)">☠ SHADOW FORTRESS — LV 12</button>
+<button onclick="closePanels()">RETURN TO BATTLE</button>
 </div>
-
-<div class="section">KINGDOM REPORT</div>
-<div class="info">
-<p>👑 Castle Level: <b id="castleLv">1</b></p>
-<p>⚔️ Warriors: <b id="warriors">0</b></p>
-<p>🏗 Buildings: <b id="buildingCount">1</b></p>
-<p>⭐ Kingdom XP: <b id="xp">0</b></p>
-<p>🛡 Defense: <b id="defense">0</b></p>
-</div>
-
-<div class="section">ACTIVITY</div>
-<div id="log">Kingdomga xush kelibsiz...<br></div>
-<footer>XOJIAKBAR STUDIOS</footer>
-</main>
-
-<div id="overlay"><div class="modal" id="modal"></div></div>
 
 <script>
-const $=id=>document.getElementById(id);
-const SAVE_KEY="dark_realm_kingdom_v1";
+const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
+let W,H,D;
+function resize(){
+ W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);
+ canvas.width=W*D;canvas.height=H*D;
+ ctx.setTransform(D,0,0,D,0,0);
+}
+resize();window.addEventListener('resize',resize);
 
-const definitions={
- castle:{name:"Castle",icon:"🏰",cost:{},income:{},description:"Kingdom markazi",max:20},
- lumber:{name:"Lumber Camp",icon:"🪵",cost:{wood:80,gold:40},income:{wood:4},description:"Wood ishlab chiqaradi",max:10},
- farm:{name:"Farm",icon:"🌾",cost:{wood:60,gold:30},income:{food:5},description:"Food ishlab chiqaradi",max:10},
- quarry:{name:"Quarry",icon:"⛏️",cost:{wood:100,gold:50},income:{stone:3},description:"Stone ishlab chiqaradi",max:10},
- gold:{name:"Gold Mine",icon:"🪙",cost:{wood:150,stone:50},income:{gold:2},description:"Gold ishlab chiqaradi",max:10},
- barracks:{name:"Barracks",icon:"⚔️",cost:{wood:120,stone:80,gold:80},income:{},description:"Warriors tayyorlaydi",max:10},
- tower:{name:"Guard Tower",icon:"🛡️",cost:{wood:100,stone:100},income:{},description:"Kingdom mudofaasi",max:10}
-};
-let data={
- wood:250,stone:150,food:300,gold:200,
- xp:0,warriors:0,defense:0,castle:1,
- buildings:[{type:"castle",x:40,y:40,level:1}],
- daily:false,lastTime:Date.now()
-};
-try{
- const s=JSON.parse(localStorage.getItem(SAVE_KEY));
- if(s&&Array.isArray(s.buildings))data=s;
-}catch(e){}
-let selected=null,buildType=null;
-
-function save(){
- data.lastTime=Date.now();
- localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+const key={};
+let running=false,paused=false;
+let region=0,worldTime=0;
+let stick={x:0,y:0,active:false};
+let player={x:0,y:0,hp:100,energy:100,xp:0,level:1,wood:0,gold:0,crystal:0,soldiers:0};
+let enemies=[],trees=[],rocks=[],drops=[],soldiers=[];
+let swing=0,heavyFx=0,rollTime=0,shield=0;
+let last=0,noticeTime=0;
+const saved=localStorage.getItem('darkRealmWar');
+function load(){
+ if(saved){try{player=JSON.parse(saved)}catch(e){}}
 }
-function log(t){
- $("log").innerHTML="✦ "+t+"<br>"+$("log").innerHTML;
+load();
+function save(){localStorage.setItem('darkRealmWar',JSON.stringify(player))}
+function message(t){
+ const n=document.getElementById('notice');n.innerHTML=t;n.style.display='block';noticeTime=2.2;
 }
-function fmt(n){return Math.floor(n).toLocaleString("en-US")}
-function updateUI(){
- ["wood","stone","food","gold"].forEach(k=>$(k).textContent=fmt(data[k]));
- $("castleLevel").textContent="LV "+data.castle;
- $("castleLv").textContent=data.castle;
- $("warriors").textContent=data.warriors;
- $("buildingCount").textContent=data.buildings.length;
- $("xp").textContent=fmt(data.xp);
- $("defense").textContent=data.defense;
- $("kingTitle").textContent="🏰 SHADOW KINGDOM · LV "+data.castle;
+function start(){
+ running=true;paused=false;
+ document.getElementById('overlay').style.display='none';
+ document.getElementById('hud').style.display='block';
+ document.getElementById('top').style.display='flex';
+ document.getElementById('controls').style.display='flex';
+ document.getElementById('bottomInfo').style.display='block';
+ createWorld();message('WELCOME TO THE FORGOTTEN FOREST');
 }
-function draw(){
- const world=$("world");
- world.innerHTML="";
- for(let y=0;y<9;y++){
-  for(let x=0;x<9;x++){
-   const t=document.createElement("button");
-   t.className="tile empty";
-   const b=data.buildings.find(b=>b.x===x*10&&b.y===y*10);
-   if(b){
-    t.className="tile built";
-    t.innerHTML=definitions[b.type].icon+'<div class="name">'+definitions[b.type].name+'</div><div class="lv">LV '+b.level+'</div>';
-   }else t.innerHTML=["🌿","🍃",""][Math.floor(Math.random()*3)];
-   t.onclick=()=>tileClick(x*10,y*10);
-   world.appendChild(t);
-  }
- }
- updateUI();
-}
-function tileClick(x,y){
- const b=data.buildings.find(b=>b.x===x&&b.y===y);
- selected=b||{x,y,empty:true};
- showSelected();
- if(buildType&&!b){
-  construct(buildType,x,y);buildType=null;
- }
-}
-function showSelected(){
- const el=$("selectedInfo");
- if(!selected){
-  el.innerHTML="<h3>BUILDING</h3><p>Bo‘sh maydonni tanlang.</p>";return;
- }
- if(selected.empty){
-  el.innerHTML=`<h3>EMPTY LAND</h3><p>Joy tanlandi. Endi qurilish turini bosing.</p>`;
- }else{
-  const d=definitions[selected.type];
-  el.innerHTML=`<h3>${d.icon} ${d.name} · LV ${selected.level}</h3><p>${d.description}</p><p>Upgrade narxi: ${fmt(selected.level*100)} Wood · ${fmt(selected.level*60)} Gold</p>`;
- }
-}
-function canPay(cost){
- return Object.entries(cost).every(([k,v])=>data[k]>=v);
-}
-function pay(cost){
- Object.entries(cost).forEach(([k,v])=>data[k]-=v);
-}
-function construct(type,x,y){
- const d=definitions[type];
- if(!canPay(d.cost)){log("Resurslar yetarli emas!");return}
- pay(d.cost);
- const b={type,x,y,level:1};
- data.buildings.push(b);
- data.xp+=20;
- selected=b;
- log(d.name+" qurildi!");
- save();draw();showSelected();
-}
-document.querySelectorAll(".build").forEach(btn=>{
- btn.onclick=()=>{
-  buildType=btn.dataset.type;
-  if(!selected||!selected.empty){
-   $("selectedInfo").innerHTML="<h3>📍 BUILD MODE</h3><p>Bo‘sh katakni tanlang. "+definitions[buildType].name+" quriladi.</p>";
-  }else{
-   construct(buildType,selected.x,selected.y);buildType=null;
-  }
+function resumeSaved(){start()}
+function pauseGame(){
+ paused=true;document.getElementById('overlay').style.display='flex';
+ document.getElementElementById?.('menu');
+ document.querySelector('#menu h1').innerText='PAUSED';
+ document.querySelector('#menu p:nth-child(3)').innerText='YOUR JOURNEY';
+ document.querySelector('#menu .story').innerText='Your progress is saved.';
+ document.querySelector('#menu button').innerText='▶ CONTINUE';
+ document.querySelector('#menu button').onclick=()=>{
+  paused=false;document.getElementById('overlay').style.display='none';
  };
-});
-$("upgrade").onclick=()=>{
- if(!selected||selected.empty){log("Avval binoni tanlang!");return}
- if(selected.type==="castle"){
-  if(data.wood<selected.level*250||data.gold<selected.level*150){
-   log("Castle upgrade uchun resurs yetarli emas!");return
-  }
-  data.wood-=selected.level*250;data.gold-=selected.level*150;
-  selected.level++;data.castle=selected.level;data.xp+=100;
-  log("Castle level oshdi!");
- }else{
-  if(data.wood<selected.level*100||data.gold<selected.level*60){
-   log("Upgrade uchun resurs yetarli emas!");return
-  }
-  data.wood-=selected.level*100;data.gold-=selected.level*60;
-  selected.level++;data.xp+=40;
-  log(definitions[selected.type].name+" upgrade qilindi!");
+}
+function createWorld(){
+ trees=[];rocks=[];enemies=[];drops=[];
+ for(let i=0;i<100;i++)trees.push({x:Math.random()*1800-900,y:Math.random()*1800-900,s:25+Math.random()*30});
+ for(let i=0;i<30;i++)rocks.push({x:Math.random()*1600-800,y:Math.random()*1600-800});
+ for(let i=0;i<12;i++)enemies.push({x:Math.random()*600-300,y:Math.random()*600-300,hp:3,alive:true});
+ for(let i=0;i<10;i++)drops.push({x:Math.random()*600-300,y:Math.random()*600-300,type:Math.random()<.5?'wood':'crystal',active:true});
+}
+function openMap(){paused=true;document.getElementById('mapPanel').style.display='block'}
+function openCamp(){
+ paused=true;
+ document.getElementById('overlay').style.display='flex';
+ document.querySelector('#menu h1').innerText='WARRIOR CAMP';
+ document.querySelector('#menu p:nth-child(3)').innerText='KINGDOM MANAGEMENT';
+ document.querySelector('#menu .story').innerHTML=
+ `Wood: ${player.wood} · Gold: ${player.gold}<br>Warriors: ${player.soldiers}<br><br>
+ Recruit 1 warrior: 50 Gold + 20 Wood`;
+ document.querySelector('#menu button').innerText='⚔ RECRUIT WARRIOR';
+ document.querySelector('#menu button').onclick=()=>{
+  if(player.gold>=50&&player.wood>=20){
+   player.gold-=50;player.wood-=20;player.soldiers++;
+   message('WARRIOR RECRUITED');save();closePanels();
+  }else message('NEED 50 GOLD + 20 WOOD');
+ };
+}
+function closePanels(){
+ paused=false;document.getElementById('mapPanel').style.display='none';
+ document.getElementById('overlay').style.display='none';
+}
+function travel(n){
+ const required=[0,3,5,8,12][n];
+ if(player.level<required){message('LEVEL '+required+' REQUIRED');return}
+ region=n;closePanels();createWorld();message('REGION CHANGED');
+}
+function levelCheck(){
+ if(player.xp>=player.level*100){
+  player.xp-=player.level*100;player.level++;player.hp=100;player.energy=100;
+  message('LEVEL UP! '+player.level);
  }
- save();draw();showSelected();
-};
-$("recruit").onclick=()=>{
- const cost={food:80,gold:50};
- if(!canPay(cost)){log("Warrior uchun Food va Gold yetarli emas!");return}
- pay(cost);data.warriors++;data.defense+=5;data.xp+=10;
- log("Yangi Warrior qo‘shildi!");
- save();draw();
-};
-$("claim").onclick=()=>{
- if(data.daily){log("Daily reward bugun olingan!");return}
- data.daily=true;data.gold+=250;data.food+=150;data.xp+=50;
- log("Daily reward: 250 Gold, 150 Food!");
- save();draw();
-};
-$("saveBtn").onclick=()=>{save();log("Kingdom saqlandi!")};
-
-function tileClickBuild(x,y){
- tileClick(x,y)
 }
-function startProduction(){
- setInterval(()=>{
-  data.buildings.forEach(b=>{
-   const inc=definitions[b.type].income;
-   Object.entries(inc).forEach(([k,v])=>data[k]+=v*b.level);
-  });
-  save();updateUI();
- },3000);
+function attack(){
+ if(!running||paused)return;
+ swing=.3;
+ enemies.forEach(e=>{
+  if(e.alive&&Math.hypot(e.x-player.x,e.y-player.y)<100){
+   e.hp--;
+   if(e.hp<=0){e.alive=false;player.xp+=30;player.gold+=15;message('ENEMY DEFEATED +30 XP');levelCheck()}
+  }
+ });
+ save();
 }
-// Offline ishlab chiqarish
-const elapsed=Math.min(3600,Math.max(0,(Date.now()-(data.lastTime||Date.now()))/1000));
-data.buildings.forEach(b=>{
- const inc=definitions[b.type].income;
- Object.entries(inc).forEach(([k,v])=>data[k]+=v*b.level*elapsed/3);
+function heavy(){
+ if(player.energy<25){message('LOW ENERGY');return}
+ player.energy-=25;heavyFx=.55;
+ enemies.forEach(e=>{
+  if(e.alive&&Math.hypot(e.x-player.x,e.y-player.y)<150){
+   e.hp-=2;if(e.hp<=0){e.alive=false;player.xp+=30;player.gold+=15}
+  }
+ });
+ levelCheck();save();
+}
+function dodge(){rollTime=.28;player.energy=Math.max(0,player.energy-10)}
+function shieldSkill(){
+ if(player.energy<30){message('LOW ENERGY');return}
+ player.energy-=30;shield=2;message('SHIELD ACTIVATED')
+}
+document.getElementById('attack').onclick=attack;
+document.getElementById('heavy').onclick=heavy;
+document.getElementById('roll').onclick=dodge;
+document.getElementById('call').onclick=shieldSkill;
+window.addEventListener('keydown',e=>{
+ key[e.key.toLowerCase()]=true;
+ if(e.key===' '){attack();e.preventDefault()}
 });
-data.daily=false;
-draw();startProduction();
+window.addEventListener('keyup',e=>key[e.key.toLowerCase()]=false);
+
+const joy=document.getElementById('joystick'),knob=document.getElementById('knob');
+function joyMove(e){
+ const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let dx=e.clientX-cx,dy=e.clientY-cy,max=42,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max}
+ stick.x=dx/max;stick.y=dy/max;
+ knob.style.transform=`translate(${dx}px,${dy}px)`;
+}
+joy.onpointerdown=e=>{stick.active=true;joy.setPointerCapture(e.pointerId);joyMove(e)};
+joy.onpointermove=e=>{if(stick.active)joyMove(e)};
+function resetJoy(){stick.active=false;stick.x=stick.y=0;knob.style.transform=''}
+joy.onpointerup=resetJoy;joy.onpointercancel=resetJoy;
+
+function camera(x,y){return {x:W/2+x-player.x,y:H*.5+y-player.y}}
+function background(){
+ ctx.fillStyle='#122619';ctx.fillRect(0,0,W,H);
+ // Forest floor
+ for(let i=0;i<60;i++){
+  const x=(i*193-worldTime*8)%W,y=(i*97)%H;
+  ctx.fillStyle=i%3?'#142c1b':'#1a321f';ctx.fillRect(x,y,30,25);
+ }
+ // mist
+ for(let i=0;i<5;i++){
+  const g=ctx.createRadialGradient(W*(i/4),H*.25+Math.sin(worldTime+i)*30,5,W*(i/4),H*.25,160);
+  g.addColorStop(0,'rgba(95,112,85,.1)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ }
+}
+function drawTree(t){
+ const p=camera(t.x,t.y),s=t.s;
+ if(p.x<-80||p.x>W+80||p.y<-120||p.y>H+120)return;
+ ctx.fillStyle='#342719';ctx.fillRect(p.x-5,p.y,10,s);
+ for(let i=0;i<3;i++){
+  ctx.beginPath();ctx.moveTo(p.x,p.y-s*(1.4-i*.35));
+  ctx.lineTo(p.x-s*(.8-i*.12),p.y+s*.35);
+  ctx.lineTo(p.x+s*(.8-i*.12),p.y+s*.35);
+  ctx.closePath();ctx.fillStyle=['#183d22','#1c4726','#24502b'][i];ctx.fill();
+ }
+}
+function drawRock(t){
+ const p=camera(t.x,t.y);ctx.fillStyle='#5a5945';
+ ctx.beginPath();ctx.ellipse(p.x,p.y,12,9,0,0,Math.PI*2);ctx.fill();
+}
+function drawEnemy(e){
+ if(!e.alive)return;
+ const p=camera(e.x,e.y);
+ if(p.x<-60||p.x>W+60||p.y<-60||p.y>H+60)return;
+ // shadow
+ ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(p.x,p.y+16,18,8,0,0,Math.PI*2);ctx.fill();
+ // legs
+ ctx.fillStyle='#342b21';ctx.fillRect(p.x-8,p.y+3,6,17);ctx.fillRect(p.x+3,p.y+3,6,17);
+ // armor
+ ctx.fillStyle='#6b3426';ctx.fillRect(p.x-13,p.y-13,26,20);
+ ctx.fillStyle='#8b7350';ctx.beginPath();ctx.arc(p.x,p.y-20,11,0,Math.PI*2);ctx.fill();
+ // helmet
+ ctx.fillStyle='#5a5a4c';ctx.beginPath();ctx.arc(p.x,p.y-22,12,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#c54c35';ctx.fillRect(p.x-5,p.y-21,10,2);
+ // health
+ ctx.fillStyle='#4a1b16';ctx.fillRect(p.x-14,p.y-39,28,4);
+ ctx.fillStyle='#c54535';ctx.fillRect(p.x-14,p.y-39,28*(e.hp/3),4);
+}
+function drawPlayer(){
+ const x=W/2,y=H/2;
+ // shadow
+ ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(x,y+27,23,10,0,0,Math.PI*2);ctx.fill();
+ // legs
+ ctx.fillStyle='#3a3023';ctx.fillRect(x-10,y+7,8,22);ctx.fillRect(x+2,y+7,8,22);
+ // body armor
+ ctx.fillStyle='#46554a';ctx.beginPath();ctx.moveTo(x-17,y-10);ctx.lineTo(x+17,y-10);
+ ctx.lineTo(x+22,y+15);ctx.lineTo(x-22,y+15);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#9b824f';ctx.stroke();
+ // arms
+ ctx.fillStyle='#66543a';ctx.fillRect(x-23,y-8,7,17);ctx.fillRect(x+16,y-8,7,17);
+ // helmet
+ ctx.fillStyle='#9c9278';ctx.beginPath();ctx.arc(x,y-19,12,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#686a5c';ctx.beginPath();ctx.arc(x,y-21,13,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillRect(x-12,y-21,24,5);
+ // sword
+ ctx.save();ctx.translate(x+21,y);
+ if(swing>0)ctx.rotate(-1.2);
+ ctx.fillStyle='#c5c5b1';ctx.fillRect(-1,-27,4,26);
+ ctx.fillStyle='#9a7843';ctx.fillRect(-5,-3,12,4);
+ ctx.restore();
+ if(swing>0){
+  ctx.strokeStyle='#d8c27d';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(x,y,58,-1.4,1.2);ctx.stroke();
+ }
+ if(heavyFx>0){
+  ctx.strokeStyle='#e0bd69';ctx.lineWidth=4;
+  ctx.beginPath();ctx.arc(x,y,heavyFx*180,0,Math.PI*2);ctx.stroke();
+ }
+ if(shield>0){
+  ctx.strokeStyle='#a4c5d6';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(x,y,40,0,Math.PI*2);ctx.stroke();
+ }
+}
+function drawSoldiers(){
+ for(let i=0;i<player.soldiers;i++){
+  const a=i/Math.max(player.soldiers,1)*Math.PI*2,r=50+(i%3)*10;
+  const p=camera(player.x+Math.cos(a)*r,player.y+Math.sin(a)*r);
+  ctx.fillStyle='#39483b';ctx.fillRect(p.x-6,p.y-10,12,19);
+  ctx.fillStyle='#a59878';ctx.beginPath();ctx.arc(p.x,p.y-14,6,0,Math.PI*2);ctx.fill();
+ }
+}
+function drawDrops(){
+ drops.forEach(d=>{
+  if(!d.active)return;
+  const p=camera(d.x,d.y);
+  ctx.save();ctx.shadowColor=d.type==='wood'?'#bd9450':'#f0d47a';ctx.shadowBlur=12;
+  ctx.fillStyle=d.type==='wood'?'#9b713e':'#d4b75c';
+  ctx.beginPath();ctx.moveTo(p.x,p.y-9);ctx.lineTo(p.x+7,p.y);
+  ctx.lineTo(p.x,p.y+9);ctx.lineTo(p.x-7,p.y);ctx.closePath();ctx.fill();ctx.restore();
+ });
+}
+function render(){
+ background();
+ trees.forEach(drawTree);rocks.forEach(drawRock);
+ drawDrops();enemies.forEach(drawEnemy);drawSoldiers();drawPlayer();
+ // dark vignette
+ const v=ctx.createRadialGradient(W/2,H/2,H*.18,W/2,H/2,H*.72);
+ v.addColorStop(0,'transparent');v.addColorStop(1,'rgba(0,0,0,.45)');
+ ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+}
+function update(dt){
+ if(!running||paused)return;
+ let dx=stick.x,dz=stick.y;
+ if(key.w||key.arrowup)dz-=1;if(key.s||key.arrowdown)dz+=1;
+ if(key.a||key.arrowleft)dx-=1;if(key.d||key.arrowright)dx+=1;
+ const len=Math.hypot(dx,dz);if(len>1){dx/=len;dz/=len}
+ const speed=rollTime>0?400:150;
+ player.x+=dx*speed*dt;player.y+=dz*speed*dt;
+ player.energy=Math.min(100,player.energy+12*dt);
+ if(swing>0)swing-=dt;if(heavyFx>0)heavyFx-=dt;if(rollTime>0)rollTime-=dt;if(shield>0)shield-=dt;
+ // enemy chase
+ enemies.forEach(e=>{
+  if(!e.alive)return;
+  const vx=player.x-e.x,vy=player.y-e.y,d=Math.hypot(vx,vy);
+  if(d<300&&d>35){e.x+=vx/d*50*dt;e.y+=vy/d*50*dt}
+  if(d<38&&shield<=0)player.hp-=8*dt;
+ });
+ // pickup
+ drops.forEach(d=>{
+  if(!d.active)return;
+  if(Math.hypot(d.x-player.x,d.y-player.y)<32){
+   d.active=false;
+   if(d.type==='wood')player.wood+=15;
+   else player.crystal++;
+   player.xp+=10;levelCheck();message(d.type==='wood'?'+15 WOOD':'+1 CRYSTAL');
+  }
+ });
+ if(player.hp<=0){player.hp=100;player.x=0;player.y=0;message('RETURN TO THE CAMP')}
+ updateHUD();save();
+}
+function levelCheck(){
+ while(player.xp>=player.level*100){
+  player.xp-=player.level*100;player.level++;player.hp=100;
+  message('WARRIOR LEVEL '+player.level);
+ }
+}
+function updateHUD(){
+ document.getElementById('level').textContent=player.level;
+ document.getElementById('hptext').textContent=Math.ceil(player.hp);
+ document.getElementById('hp').style.width=player.hp+'%';
+ document.getElementById('etext').textContent=Math.floor(player.energy);
+ document.getElementById('energy').style.width=player.energy+'%';
+ ['soldiers','wood','gold','crystal','xp'].forEach(k=>document.getElementById(k).textContent=player[k]);
+}
+function loop(t){
+ const dt=Math.min((t-last)/1000||0,.04);last=t;worldTime=t/1000;
+ if(running)render();update(dt);
+ if(noticeTime>0){noticeTime-=dt;if(noticeTime<=0)document.getElementById('notice').style.display='none'}
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
